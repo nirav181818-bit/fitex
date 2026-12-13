@@ -1,1 +1,4456 @@
-<h1>fitex</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="FITNESS PRO - Your Personal Fitness Companion">
+  <title>FITNESS PRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
+<style>
+
+/* =========================================
+   FITNESS PRO - PREMIUM DESIGN SYSTEM
+   NAVY + GOLD EDITION V2
+========================================= */
+
+:root {
+  --bg: #080d18;
+  --surface: #111a2b;
+  --surface-2: #18243a;
+  --surface-3: #202e45;
+  --gold: #d7b46a;
+  --gold-light: #f0d99e;
+  --text: #f5f5f2;
+  --muted: #a6b0c1;
+  --border: rgba(215,180,106,.2);
+  --success: #55d6a0;
+  --danger: #ff7777;
+  --radius: 18px;
+  --shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  padding-bottom: 85px;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: .25s ease;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+[hidden]:not(#_) {
+  display: none;
+}
+
+/* HEADER */
+
+.header {
+  width: 100%;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,13,24,.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#f0d99e,#b18a42);
+  color: #101522;
+  font-size: 23px;
+}
+
+.logo h1 {
+  font-size: 19px;
+  letter-spacing: 1.5px;
+}
+
+.logo small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-select {
+  padding: 10px 12px;
+  background: var(--surface-2);
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.language-select option {
+  background: var(--surface);
+  color: white;
+}
+
+.profile-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  font-size: 19px;
+}
+
+/* HERO */
+
+.hero {
+  margin: 25px auto;
+  width: 90%;
+  min-height: 290px;
+  border-radius: 25px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg,rgba(8,13,24,.97),rgba(8,13,24,.55)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400")
+    center/cover;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.hero-content {
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag,
+.section-subtitle {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h2 {
+  font-size: clamp(30px,5vw,47px);
+  line-height: 1.2;
+  margin: 14px 0;
+}
+
+.hero p {
+  color: #d1d6df;
+  margin-bottom: 22px;
+}
+
+.hero button,
+.generate-plan-btn {
+  background: linear-gradient(135deg,#f0d99e,#b18a42);
+  color: #101522;
+  font-weight: 800;
+  padding: 14px 23px;
+  border-radius: 12px;
+}
+
+.hero button:hover,
+.generate-plan-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  width: 90%;
+  max-width: 1250px;
+  margin: 45px auto;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+  margin-top: 4px;
+}
+
+.dashboard-grid,
+.nutrition-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.dashboard-card,
+.nutrition-card,
+.progress-card,
+.profile-card {
+  background: linear-gradient(145deg,var(--surface),#101827);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 23px;
+  box-shadow: var(--shadow);
+  transition: .25s;
+}
+
+.dashboard-card:hover,
+.nutrition-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(215,180,106,.55);
+}
+
+.card-icon,
+.nutrition-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.dashboard-card h3,
+.nutrition-card h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.dashboard-card p,
+.nutrition-card p,
+.progress-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.dashboard-card h2 {
+  font-size: 23px;
+  color: var(--gold-light);
+  margin: 12px 0;
+}
+
+.dashboard-card button,
+.nutrition-card button,
+.progress-card button,
+.profile-card button {
+  padding: 10px 15px;
+  background: var(--surface-3);
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+/* NUTRITION */
+
+.nutrition-feature-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.food-entries {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.food-entries p {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* EXERCISE LIBRARY */
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 17px;
+}
+
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.exercise-card h3 {
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.exercise-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.exercise-card button {
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--surface-3);
+  color: var(--gold-light);
+}
+
+/* PROGRESS & PROFILE */
+
+.progress-card,
+.profile-card {
+  max-width: 600px;
+}
+
+.progress-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.profile-card button {
+  margin-top: 15px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 5px;
+  background: rgba(12,19,33,.97);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.bottom-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 55px;
+}
+
+.bottom-nav a span {
+  font-size: 20px;
+}
+
+.bottom-nav a small {
+  font-size: 10px;
+}
+
+/* TOAST */
+
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  background: #202e45;
+  color: white;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: max-content;
+  max-width: 90%;
+}
+
+/* PAGE LAYOUT */
+
+#hydrationHub,
+#fitnessProfilePage {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 25px 5%;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.page-header button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--gold-light);
+  padding: 11px 16px;
+  border-radius: 10px;
+}
+
+.page-header h2 {
+  font-size: 23px;
+}
+
+/* WATER TRACKER */
+
+.water-tracker {
+  max-width: 950px;
+  margin: 20px auto 35px;
+  background: linear-gradient(145deg,#111e32,#0d1728);
+  border: 1px solid rgba(54,186,255,.2);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.water-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.water-heading span {
+  color: #36baff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.water-heading h2 {
+  font-size: 27px;
+  margin: 5px 0;
+}
+
+.water-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.water-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.water-ring {
+  width: 210px;
+  height: 210px;
+  margin: auto;
+  border-radius: 50%;
+  background: conic-gradient(#36baff 0deg,#29415e 0deg);
+  display: grid;
+  place-items: center;
+}
+
+.water-ring-inner {
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  background: #101c30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.water-ring-inner h2 {
+  color: #58c9ff;
+  font-size: 37px;
+}
+
+.water-ring-inner span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.water-stats {
+  display: grid;
+  gap: 12px;
+}
+
+.water-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #182943;
+  border: 1px solid rgba(54,186,255,.12);
+}
+
+.water-stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.water-stat strong {
+  color: #58c9ff;
+  font-size: 14px;
+}
+
+#wtMessage {
+  text-align: center;
+  margin: 22px 0;
+  color: #76d6ff;
+}
+
+.water-add-section,
+.water-goal-section,
+.water-history-section {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(54,186,255,.12);
+  border-radius: 16px;
+}
+
+.water-add-section h3,
+.water-goal-section h3,
+.water-history-section h3 {
+  margin-bottom: 15px;
+}
+
+.water-quick-buttons {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+}
+
+.water-quick-buttons button,
+#wtCustomAdd,
+#wtSaveGoal,
+#wtUndo {
+  padding: 12px;
+  background: #183a59;
+  color: #70d3ff;
+  border: 1px solid rgba(54,186,255,.25);
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.water-custom {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.water-custom input {
+  min-width: 0;
+  flex: 1;
+  background: #0c1627;
+  color: white;
+  border: 1px solid rgba(54,186,255,.25);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+#wtUndo {
+  margin-top: 18px;
+  width: 100%;
+  background: #29334a;
+  color: white;
+}
+
+#wtHistory {
+  display: grid;
+  gap: 9px;
+}
+
+.water-history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px;
+  background: #182943;
+  border-radius: 9px;
+}
+
+.water-history-item small {
+  color: var(--muted);
+}
+
+/* HYDRATION ANALYTICS */
+
+.hydration-analytics {
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.analytics-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.analytics-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.analytics-card strong {
+  color: var(--gold-light);
+  font-size: 23px;
+}
+
+.analytics-period {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.wt-period {
+  padding: 10px 22px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 9px;
+}
+
+.wt-period.active {
+  background: var(--gold);
+  color: #111827;
+  font-weight: 800;
+}
+
+.water-chart-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.water-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 550px;
+  height: 240px;
+}
+
+.water-chart-day {
+  flex: 1;
+  min-width: 25px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.water-chart-day small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.water-chart-track {
+  width: 100%;
+  max-width: 38px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #263650;
+  border-radius: 8px;
+}
+
+.water-chart-bar {
+  width: 100%;
+  min-height: 0;
+  background: linear-gradient(180deg,#58caff,#187bbd);
+  border-radius: 8px;
+  transition: height .3s;
+}
+
+.water-chart-bar.goal-met {
+  background: linear-gradient(180deg,#61e5b0,#189d78);
+}
+
+.water-chart-label {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* FITNESS PROFILE FORM */
+
+.fitness-intro {
+  max-width: 850px;
+  margin: 15px auto 25px;
+  padding: 25px;
+  border-radius: 20px;
+  background: linear-gradient(120deg,#182b46,#111a2b);
+  border: 1px solid var(--border);
+}
+
+.fitness-intro h2 {
+  color: var(--gold-light);
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.fitness-intro p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#fitnessProfileForm {
+  max-width: 850px;
+  margin: auto;
+}
+
+.form-section {
+  padding: 25px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.form-section > h3 {
+  color: var(--gold-light);
+  margin-bottom: 17px;
+  font-size: 18px;
+}
+
+.form-section > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #dce3ef;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  background: #0c1525;
+  color: white;
+  border: 1px solid #2c3b53;
+  border-radius: 10px;
+}
+
+.form-group select option {
+  background: #111a2b;
+}
+
+.form-group small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* FITNESS GOAL CARDS */
+
+.goal-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.goal-card {
+  min-width: 0;
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: var(--surface-2);
+  transition: .25s;
+}
+
+.goal-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.goal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.goal-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 15%,rgba(5,10,20,.95));
+  pointer-events: none;
+}
+
+.goal-card-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 14px;
+  left: 14px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.goal-card-content strong {
+  color: white;
+  font-size: 16px;
+}
+
+.goal-card-content small {
+  color: #e0e4ed;
+  font-size: 11px;
+}
+
+.goal-card:hover img {
+  transform: scale(1.06);
+}
+
+.goal-card:has(input:checked) {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(215,180,106,.25);
+}
+
+.goal-card:has(input:checked)::before {
+  content: "✓";
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #111827;
+  background: var(--gold-light);
+  font-weight: 900;
+}
+
+/* GENERATE BUTTON */
+
+.generate-plan-btn {
+  width: 100%;
+  max-width: 850px;
+  display: block;
+  margin: 25px auto;
+  padding: 17px;
+  font-size: 16px;
+  letter-spacing: .4px;
+}
+
+/* GENERATED PLAN */
+
+#fpResult,
+#fpPlanDashboard {
+  max-width: 950px;
+  margin: 25px auto;
+}
+
+#fpResult {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+#fpResult h3 {
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.plan-dashboard-heading {
+  margin: 30px 0 20px;
+}
+
+.plan-dashboard-heading h2 {
+  font-size: 27px;
+}
+
+.plan-summary,
+.plan-section {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.plan-summary h3 {
+  color: var(--gold-light);
+  margin-bottom: 15px;
+}
+
+.plan-summary p,
+.plan-section p {
+  color: #d3dbe7;
+  margin: 9px 0;
+  font-size: 14px;
+}
+
+.plan-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-section-heading > span {
+  font-size: 31px;
+}
+
+.plan-section-heading small {
+  color: var(--gold);
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+
+.plan-section-heading h2 {
+  font-size: 21px;
+}
+
+.plan-section ul {
+  padding-left: 22px;
+  color: #d3dbe7;
+}
+
+.plan-section li {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* PROFILE PAGE OPEN STATE */
+
+body.profile-open {
+  overflow: hidden;
+}
+
+body.profile-open #fitnessProfilePage {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow-y: auto;
+  padding-bottom: 40px;
+  background: var(--bg);
+}
+
+body.profile-open .bottom-nav {
+  display: none;
+}
+
+body.hydration-open {
+  overflow: hidden;
+}
+
+body.hydration-open #hydrationHub {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow-y: auto;
+  padding-bottom: 40px;
+}
+
+body.hydration-open .bottom-nav {
+  display: none;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 900px) {
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .exercise-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .water-main {
+    gap: 20px;
+  }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+
+  body {
+    padding-bottom: 80px;
+  }
+
+  .header {
+    padding: 13px 5%;
+  }
+
+  .logo h1 {
+    font-size: 16px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .language-select {
+    padding: 8px 6px;
+    font-size: 10px;
+    max-width: 115px;
+  }
+
+  .hero {
+    width: 92%;
+    min-height: 255px;
+    padding: 23px;
+    margin: 18px auto;
+  }
+
+  .hero h2 {
+    font-size: 31px;
+  }
+
+  .section {
+    width: 92%;
+    margin: 35px auto;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-grid,
+  .exercise-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .dashboard-card {
+    padding: 19px;
+  }
+
+  .nutrition-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #hydrationHub,
+  #fitnessProfilePage {
+    padding: 17px 4%;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .page-header h2 {
+    font-size: 19px;
+  }
+
+  .water-tracker {
+    padding: 18px 13px;
+    border-radius: 18px;
+  }
+
+  .water-main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .water-ring {
+    width: 185px;
+    height: 185px;
+  }
+
+  .water-ring-inner {
+    width: 151px;
+    height: 151px;
+  }
+
+  .water-ring-inner h2 {
+    font-size: 32px;
+  }
+
+  .water-stats {
+    width: 100%;
+  }
+
+  .water-quick-buttons {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .water-custom {
+    flex-direction: column;
+  }
+
+  .water-custom button {
+    width: 100%;
+  }
+
+  .analytics-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analytics-card {
+    padding: 14px;
+  }
+
+  .analytics-card strong {
+    font-size: 19px;
+  }
+
+  .form-section {
+    padding: 18px 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .goal-card-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .goal-card {
+    height: 155px;
+  }
+
+  .goal-card-content {
+    left: 9px;
+    bottom: 10px;
+  }
+
+  .goal-card-content strong {
+    font-size: 13px;
+  }
+
+  .goal-card-content small {
+    font-size: 10px;
+  }
+
+  .plan-summary,
+  .plan-section {
+    padding: 18px 14px;
+  }
+
+  .plan-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .bottom-nav a span {
+    font-size: 19px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+  .goal-card {
+    height: 135px;
+  }
+
+  .goal-card-content strong {
+    font-size: 11px;
+  }
+
+  .goal-card-content small {
+    font-size: 9px;
+  }
+
+  .water-ring {
+    width: 165px;
+    height: 165px;
+  }
+
+  .water-ring-inner {
+    width: 135px;
+    height: 135px;
+  }
+
+  .logo small {
+    font-size: 8px;
+  }
+}
+/* ===== VERSION 15 ADDITIONS ===== */
+.toast.show { display: block; }
+.exercise-card img { border-radius: 10px; margin-bottom: 10px; }
+.backup-card { margin-top: 15px; }
+.backup-card label { display: block; margin-top: 12px; }
+.backup-card input { max-width: 100%; }
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.food-entry button { margin-left: 8px; padding: 3px 9px; border-radius: 7px; background: var(--surface-3); color: var(--gold-light); }
+.plan-section details { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 10px 0; }
+.plan-section summary { cursor: pointer; font-weight: 700; color: var(--gold-light); }
+.plan-summary .analytics-card strong { display: block; }
+.plan-summary button { padding: 10px 15px; border-radius: 9px; background: var(--surface-3); color: var(--gold-light); }
+.dialog-back { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.7); }
+.dialog-box { width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+.dialog-box label { display: block; margin-top: 12px; }
+.dialog-box input, .dialog-box select { width: 100%; padding: 11px; border-radius: 9px; background: #0c1525; color: #fff; border: 1px solid #2c3b53; }
+.dialog-actions { display: flex; gap: 10px; margin-top: 18px; }
+.dialog-actions button { flex: 1; padding: 11px; border-radius: 9px; background: var(--surface-3); color: var(--gold-light); }
+
+/* ===== VERSION 16: DASHBOARD & WORKOUT ===== */
+.today-date { color: var(--gold-light); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.home-date { width: 92%; margin: 14px auto -10px; }
+.bmi-box, .goal-box, .tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; }
+.bmi-box { text-align: center; padding: 20px 18px 30px; border-top: 4px solid var(--c); }
+.bmi-box > span { display: block; color: var(--muted); }
+.bmi-box > strong { display: block; font-size: 52px; line-height: 1.2; color: var(--c); }
+.bmi-box > em { display: inline-block; font-style: normal; font-weight: 700; padding: 3px 14px; border-radius: 20px; background: var(--c); color: #0b1220; }
+.bmi-bar { position: relative; height: 12px; margin-top: 18px; border-radius: 8px; background: linear-gradient(90deg,#36baff 0 17.5%,#55d6a0 17.5% 40%,#f2b84b 40% 50%,#ff7777 50%); }
+.bmi-bar b { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 4px; background: #fff; box-shadow: 0 0 6px #000; }
+.bmi-marks { position: relative; height: 0; }
+.bmi-marks small { position: absolute; top: 2px; transform: translateX(-50%); color: var(--muted); font-size: 10px; }
+.goal-box { display: flex; gap: 14px; align-items: center; margin: 12px 0; padding: 16px; }
+.goal-box i { font-style: normal; font-size: 34px; }
+.goal-box span, .goal-box small { display: block; color: var(--muted); font-size: 12px; }
+.goal-box strong { color: var(--gold-light); font-size: 18px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { padding: 14px; border-left: 4px solid var(--c); }
+.tile i { font-style: normal; font-size: 24px; }
+.tile span { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.tile strong { font-size: 19px; color: var(--c); }
+.dashboard-card button.workout-icon, .workout-icon { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 22px; border-radius: 22px; background: linear-gradient(135deg,#f0d99e,#b18a42); color: #101522; font-weight: 800; }
+.workout-icon i { font-style: normal; font-size: 40px; }
+#workoutPage { padding: 18px 4% 40px; max-width: 950px; margin: auto; }
+.note { font-size: 13px; color: var(--muted); margin: 8px 0 14px; }
+.day-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; }
+.day-tabs button, .pause { padding: 9px 16px; border-radius: 10px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.day-tabs button.active { background: var(--gold); color: #111827; font-weight: 800; }
+.pause { margin: 10px 0; font-size: 12px; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 16px; }
+.ex-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+.ex-card.done { border-color: var(--success); }
+.ex-card h4 { font-size: 17px; margin: 10px 0 6px; }
+.ex-card ol { padding-left: 20px; margin: 10px 0; font-size: 14px; }
+.ex-card button { width: 100%; padding: 11px; border-radius: 10px; background: var(--surface-3); color: var(--gold-light); }
+.chip { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--surface-3); }
+.chip.gold { color: var(--gold-light); }
+.avoid { font-size: 12px; color: #ffb4a8; margin-bottom: 10px; }
+.fig { display: block; width: 100%; max-height: 210px; background: #0c1525; border-radius: 14px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .prop { stroke: #4a5a78; stroke-width: 4; }
+.fig .body { stroke: #f0d99e; stroke-width: 9; }
+.fig .arm { stroke: #55d6a0; stroke-width: 7; }
+.fig .head { fill: #f0d99e; }
+.fig .bell { stroke: #36baff; stroke-width: 4; fill: #36baff; }
+/* =========================================================
+   FITNESS PRO - PREMIUM GYM THEME (load AFTER style.css)
+   Black + antique gold + muscle-orange accent
+========================================================= */
+
+:root{
+  --bg:#09090b; --surface:#131316; --surface-2:#1b1b20; --surface-3:#26262c;
+  --gold:#c9a24b; --gold-light:#ecd08a; --text:#f4f1ea; --muted:#9c9a94;
+  --border:rgba(201,162,75,.24); --accent:#ff5a1f; --success:#4cd68d;
+  --head:"Oswald","Bebas Neue",Impact,Arial,sans-serif;
+}
+body{background:radial-gradient(900px 420px at 50% -8%,rgba(201,162,75,.10),transparent),var(--bg)}
+h1,h2,h3,.wk-hero h3{font-family:var(--head);letter-spacing:.6px}
+.header{background:rgba(9,9,11,.94)}
+.logo-icon,.hero button,.generate-plan-btn,.workout-icon{background:linear-gradient(135deg,#ecd08a,#a8812f)}
+.hero{background:linear-gradient(90deg,rgba(9,9,11,.97),rgba(9,9,11,.45)),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400") center/cover}
+.dashboard-card,.nutrition-card,.progress-card,.profile-card{background:linear-gradient(145deg,#18181c,#0e0e11)}
+.exercise-card,.form-section,.plan-summary,.plan-section,.analytics-card,.fitness-intro,#fpResult,.food-entries p,.dialog-box,.water-chart-wrapper{background:#131316}
+.fitness-intro{background:linear-gradient(120deg,#1d1a12,#111114)}
+.form-group input,.form-group select,.form-group textarea,.dialog-box input,.dialog-box select,.water-custom input{background:#0d0d10;border-color:#2b2b31}
+.bottom-nav{background:rgba(9,9,11,.97)}
+.water-tracker{background:linear-gradient(145deg,#16171c,#0e0f12)}
+.water-ring-inner{background:#0e0f12}
+.water-stat,.water-history-item{background:#1b1c22}
+.toast{background:#26262c}
+
+/* ---------- WORKOUT PAGE ---------- */
+.wk-hero{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px;border-radius:18px;background:linear-gradient(120deg,#1f1a0e,#111114);border:1px solid var(--border)}
+.wk-hero small{color:var(--muted)}
+.wk-hero h3{font-size:24px;color:var(--gold-light);margin-top:4px}
+.wk-ring{--p:0;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),#2a2a30 0)}
+.wk-ring b{width:54px;height:54px;border-radius:50%;background:#101013;display:grid;place-items:center;font-size:14px}
+.wk-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wk-meta span{font-size:12px;padding:5px 12px;border-radius:20px;background:var(--surface-2);border:1px solid var(--border);color:var(--gold-light)}
+.wk-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.rest-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12px}
+.rest-box b{min-width:42px;text-align:center;color:var(--accent);font-family:var(--head);font-size:18px}
+.rest-box button{padding:6px 11px;border-radius:8px;background:var(--surface-3);color:var(--gold-light);font-size:12px}
+.ex-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ex2{background:#121215;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.ex2.done{border-color:var(--success)}
+.stage{position:relative;background:linear-gradient(180deg,#fff 0%,#e8e8eb 45%,#bdbec4 100%)}
+.mfig{display:block;width:100%;height:auto;max-height:250px}
+.exnum{position:absolute;top:10px;right:12px;font-size:12px;font-weight:700;color:#2b2b31;background:rgba(255,255,255,.75);padding:2px 9px;border-radius:12px}
+.focus{position:absolute;right:10px;bottom:8px;display:flex;align-items:center;gap:6px;background:rgba(10,10,12,.82);color:#ffb27a;border-radius:20px;padding:3px 11px;font-size:11px}
+.focus::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.ex2-body{padding:14px}
+.ex2-body h4{font-family:var(--head);font-size:20px;margin-bottom:8px}
+.ex2-body ol{padding-left:20px;margin:10px 0;font-size:14px}
+.ex2-body button[data-done]{width:100%;padding:12px;border-radius:12px;background:linear-gradient(135deg,#ecd08a,#a8812f);color:#101013;font-weight:800}
+.ex2.done button[data-done]{background:var(--success)}
+
+/* ---------- PROGRESS & SLEEP PAGES ---------- */
+#progressPage,#sleepPage{max-width:950px;margin:auto;min-height:100vh;padding:22px 5% 40px}
+.seg{display:flex;gap:8px;margin:0 0 16px}
+.seg button{padding:9px 18px;border-radius:10px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.seg button.active{background:var(--gold);color:#101013;font-weight:800}
+.hero2{display:flex;align-items:center;gap:18px;padding:20px;border-radius:20px;background:linear-gradient(120deg,#1f1a0e,#111114);border:1px solid var(--border);margin-bottom:16px}
+.ring2{--p:0;--c:var(--gold);flex:none;width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#26262b 0)}
+.ring2>div{width:100px;height:100px;border-radius:50%;background:#101013;display:grid;place-items:center;text-align:center;line-height:1.15}
+.ring2 b{font-family:var(--head);font-size:30px;color:var(--gold-light)}
+.ring2 small{display:block;color:var(--muted);font-size:11px}
+.hero2 p{color:#d9d6cf;font-size:14px;margin-top:6px}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.tile2{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c,var(--gold))}
+.tile2 span{display:block;font-size:12px;color:var(--muted)}
+.tile2 strong{font-family:var(--head);font-size:24px;color:var(--c,var(--gold-light))}
+.card2{padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--border);margin-bottom:16px}
+.card2>h3{color:var(--gold-light);margin-bottom:12px;font-size:18px}
+.insight{padding:10px 12px;margin:8px 0;border-radius:12px;background:var(--surface-2);border-left:3px solid var(--accent);font-size:14px}
+.plot{position:relative;height:150px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--border)}
+.col{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.col i{display:block;width:100%;max-width:34px;min-height:2px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--c,#ecd08a),#7a5c1c)}
+.col i.hit{background:linear-gradient(180deg,#ff8a50,#c63e0a)}
+.col em{position:absolute;font-style:normal;font-size:9px;color:var(--muted);transform:translateY(-3px)}
+.goalline{position:absolute;left:0;right:0;border-top:1px dashed var(--gold);opacity:.7;z-index:1}
+.xl{display:flex;gap:6px;margin-top:5px}
+.xl span{flex:1;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.time-row label,.num-row label{font-size:13px;color:#dcd8cf;display:block}
+.time-row input,.num-row input{width:100%;margin-top:6px;padding:12px;border-radius:10px;background:#0d0d10;color:#fff;border:1px solid #2b2b31}
+.dur{margin:12px 0;font-family:var(--head);font-size:22px;color:var(--accent)}
+.qual{display:flex;gap:8px;margin:10px 0 14px}
+.qual button{flex:1;font-size:24px;padding:8px 0;border-radius:12px;background:var(--surface-2);border:1px solid transparent}
+.qual button.on{border-color:var(--gold);background:#2a2415}
+.btn-gold{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#ecd08a,#a8812f);color:#101013;font-weight:800}
+.btn-sm{padding:8px 14px;border-radius:9px;background:var(--surface-3);color:var(--gold-light);border:1px solid var(--border)}
+.li2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin:8px 0;border-radius:12px;background:var(--surface-2);font-size:14px}
+.li2 small{color:var(--muted)}
+.num-row{display:flex;gap:10px;align-items:flex-end}
+.num-row>div{flex:1}
+.wline{width:100%;height:auto}
+.muted{color:var(--muted);font-size:13px}
+.goalbox{display:flex;align-items:center;gap:10px;margin-top:10px}
+.goalbox b{font-family:var(--head);font-size:20px;color:var(--gold-light)}
+@media(max-width:600px){
+  .hero2{flex-direction:column;text-align:center}
+  .wk-hero h3{font-size:20px}
+}
+
+/* ---------- WORKOUT EXTRAS ---------- */
+.wk-hero strong{font-family:var(--head);font-size:24px;color:var(--gold-light)}
+.wk-hero em{font-style:normal;color:var(--accent)}
+.today-line{margin:12px 0 0;color:var(--gold-light);font-size:13px}
+.wk-progress{margin:8px 0 16px}
+.wk-progress div{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+.wk-progress>i{display:block;height:8px;border-radius:8px;background:var(--success);transition:width .3s}
+.fig-wrap{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#fff,#c9cad0)}
+.fig-wrap .fig{background:transparent}
+.fig-badge{position:absolute;top:8px;left:10px;font-family:var(--head);font-weight:700;font-size:20px;color:#101013;background:#ecd08a;padding:0 10px;border-radius:8px}
+
+/* ---------- SLEEP & PROGRESS PAGES ---------- */
+.pro-page{color:var(--text)}
+.pro-hero{display:flex;align-items:center;gap:18px;padding:20px;margin:8px 0 16px;border-radius:20px;background:linear-gradient(120deg,#1f1a0e,#111114);border:1px solid var(--border)}
+.pro-ring{flex:none;width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring,var(--gold)) calc(var(--p,0)*1%),#26262b 0)}
+.pro-ring>div{width:98px;height:98px;border-radius:50%;background:#101013;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pro-ring strong{font-family:var(--head);font-size:28px;color:var(--gold-light)}
+.pro-ring small{color:var(--muted)}
+.pro-hero-text span{color:var(--muted);font-size:13px}
+.pro-hero-text h3{font-size:17px;line-height:1.5}
+.pro-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.pro-stat{padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold)}
+.pro-stat span{display:block;font-size:12px;color:var(--muted)}
+.pro-stat strong{font-family:var(--head);font-size:22px;color:var(--gold-light)}
+.pro-panel{padding:16px;margin-bottom:16px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}
+.pro-panel h3{color:var(--gold-light);margin-bottom:12px;font-size:18px}
+.pro-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pro-chips button{padding:9px 15px;border-radius:10px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.pro-chips button.active{background:var(--gold);color:#101013;font-weight:800}
+.pro-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.pro-row label{font-size:13px;color:#dcd8cf;min-width:0}
+.pro-row input,.pro-row select{display:block;width:100%;margin-top:6px;padding:11px;border-radius:10px;background:#0d0d10;color:#fff;border:1px solid #2b2b31;color-scheme:dark}
+.pro-primary{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#ecd08a,#a8812f);color:#101013;font-weight:800}
+.pro-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-top:8px;border-radius:12px;background:var(--surface-2);font-size:14px}
+.pro-item small{color:var(--muted)}
+.pro-item button{padding:5px 10px;border-radius:8px;background:var(--surface-3);color:var(--gold-light);font-size:12px}
+.pro-tip{padding:10px 12px;border-radius:12px;background:var(--surface-2);border-left:3px solid var(--accent);font-size:14px}
+
+/* ---------- BAR CHART ---------- */
+.pg-bars{display:flex;align-items:stretch;gap:4px;height:170px;overflow-x:auto}
+.pg-col{flex:1;min-width:22px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pg-col b{font-size:9px;min-height:15px;color:var(--text)}
+.pg-col small{font-size:9px;color:var(--muted);text-align:center;line-height:1.2;min-height:22px}
+.pg-track{flex:1;width:100%;max-width:32px;display:flex;align-items:flex-end;background:#222228;border-radius:7px;overflow:hidden}
+.pg-bar{width:100%;border-radius:7px;background:linear-gradient(180deg,#ecd08a,#7a5c1c)}
+.pg-bar.ok{background:linear-gradient(180deg,#61e5b0,#189d78)}
+
+@media(max-width:600px){
+  .pro-hero{flex-direction:column;text-align:center}
+}
+
+/* ---------- LOGIN / SIGN UP ---------- */
+body.locked>*:not(#authScreen):not(#bootMsg){display:none}
+body.locked{padding-bottom:0}
+#authScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-box{width:100%;max-width:400px;padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.auth-box h2{color:var(--gold-light);text-align:center;margin-bottom:4px}
+.auth-box label{display:block;margin-top:12px;font-size:13px;font-weight:700}
+.auth-box input,.auth-box select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;background:#0d0d10;color:#fff;border:1px solid #2b2b31}
+.auth-lang{margin-bottom:16px}
+.auth-error{min-height:22px;margin:10px 0 6px;color:var(--danger);font-size:13px}
+.auth-link{display:block;width:100%;margin-top:12px;padding:8px;background:none;color:var(--gold-light);text-decoration:underline}
+#accountCard{margin-top:15px}
+
+</style>
+</head>
+
+<body id="top">
+<div id="bootMsg" style="position:relative;z-index:2000;margin:12px;padding:14px;border:2px solid #ff7777;border-radius:12px;background:#2a1111;color:#fff;font-size:15px">⚠️ એપનો કોડ ચાલ્યો નથી. આ ફાઇલ Chrome બ્રાઉઝરમાં ખોલો.<br><small id="bootErr"></small></div>
+<script>window.addEventListener("error",function(e){if(!e.message)return;var b=document.getElementById("bootMsg");b.style.display="block";document.getElementById("bootErr").textContent="Error: "+e.message+" (line "+e.lineno+")";});</script>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-icon">⚡</span>
+    <div>
+      <h1>FITNESS PRO</h1>
+      <small data-i18n="tagline">Your Fitness Companion</small>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <select id="languageSelect" class="language-select" aria-label="Select Language">
+      <option value="en">🇬🇧 English</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="gu">🇮🇳 ગુજરાતી</option>
+    </select>
+
+    <button id="profileBtn" class="profile-btn" type="button" aria-label="Open Profile">👤</button>
+  </div>
+</header>
+
+<!-- ================= HOME PAGE ================= -->
+<main id="homePage">
+
+  <p class="today-date home-date"></p>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag" data-i18n="heroTag">YOUR FITNESS JOURNEY</span>
+      <h2 data-i18n="heroTitle">Build Healthy Habits.<br>Stay Active.</h2>
+      <p data-i18n="heroDesc">Start your fitness journey today.</p>
+      <button id="openFitnessProfile" type="button" data-i18n="createPlan">Create My Fitness Plan →</button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="section dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-subtitle" data-i18n="overview">YOUR OVERVIEW</span>
+        <h2 data-i18n="dashboard">My Dashboard</h2>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <article class="dashboard-card">
+        <div class="card-icon">💧</div>
+        <h3 data-i18n="hydration">Hydration Hub</h3>
+        <p data-i18n="hydrationDesc">Track your daily water intake.</p>
+        <button id="openHydrationHub" type="button" data-i18n="openTracker">Open Tracker →</button>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🏋️</div>
+        <h3 data-i18n="fitnessPlan">Fitness Plan</h3>
+        <p data-i18n="fitnessPlanDesc">Your personal activity and nutrition plan.</p>
+        <button id="openFitnessProfileDashboard" type="button" data-i18n="myPlan">My Plan →</button>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">😴</div>
+        <h3 data-i18n="sleep">Sleep Tracker</h3>
+        <p data-i18n="sleepDesc">Record your sleeping hours.</p>
+        <h2 id="sleepCount">0 hrs</h2>
+        <button id="addSleep" type="button" data-i18n="addSleep">Add Sleep</button>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">🏃</div>
+        <h3 data-i18n="activity">Daily Activity</h3>
+        <p data-i18n="activityDesc">Record your daily movement.</p>
+        <h2 id="activityCount">0 min</h2>
+        <button id="addActivity" type="button" data-i18n="addActivity">Add Activity</button>
+      </article>
+
+      <article class="dashboard-card">
+        <h3 id="workoutCardTitle">My Workout</h3>
+        <p id="workoutCardText"></p>
+        <button id="workoutBtn" type="button" class="workout-icon" aria-label="My Workout"><i>🏋️</i></button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- NUTRITION -->
+  <section class="section" id="nutritionSection">
+    <div class="section-heading">
+      <div>
+        <span class="section-subtitle" data-i18n="foodHabits">HEALTHY FOOD HABITS</span>
+        <h2 data-i18n="nutrition">My Nutrition</h2>
+      </div>
+    </div>
+
+    <div class="nutrition-feature-grid">
+      <article class="nutrition-card">
+        <div class="nutrition-icon">🥗</div>
+        <h3 data-i18n="foodJournal">Food Journal</h3>
+        <p data-i18n="foodJournalDesc">Keep a record of your daily meals.</p>
+        <button id="foodBtn" type="button" data-i18n="addFood">Add Food +</button>
+      </article>
+
+      <article class="nutrition-card">
+        <div class="nutrition-icon">🥜</div>
+        <h3 data-i18n="proteinGuide">Protein Guide</h3>
+        <p data-i18n="proteinDesc">Learn about protein-rich foods.</p>
+        <button id="proteinBtn" type="button" data-i18n="exploreFoods">Explore Foods →</button>
+      </article>
+    </div>
+
+    <div id="foodEntries" class="food-entries"></div>
+  </section>
+
+  <!-- EXERCISE LIBRARY -->
+  <section class="section" id="exerciseSection">
+    <div class="section-heading">
+      <div>
+        <span class="section-subtitle" data-i18n="moveBetter">MOVE BETTER</span>
+        <h2 data-i18n="exerciseLibrary">Exercise Library</h2>
+      </div>
+    </div>
+    <div id="exerciseList" class="exercise-grid"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="section" id="progressSection">
+    <div class="section-heading">
+      <div>
+        <span class="section-subtitle" data-i18n="yourActivity">YOUR ACTIVITY</span>
+        <h2 data-i18n="progress">My Progress</h2>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-icon">📊</div>
+      <h3 data-i18n="activitySummary">Activity Summary</h3>
+      <p data-i18n="activitySummaryDesc">View your activity records.</p>
+      <button id="progressBtn" type="button" data-i18n="viewProgress">View Progress</button>
+    </div>
+  </section>
+
+  <!-- PERSONAL PROFILE -->
+  <section class="section" id="profileSection">
+    <div class="section-heading">
+      <div>
+        <span class="section-subtitle" data-i18n="personalDetails">PERSONAL DETAILS</span>
+        <h2 data-i18n="myProfile">My Profile</h2>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div id="profileDetails" data-i18n="profilePrompt">Create your profile.</div>
+      <button id="editProfile" type="button" data-i18n="editProfile">Edit Profile</button>
+    </div>
+
+    <div class="profile-card backup-card">
+      <h3 data-en="Data Backup" data-hi="डेटा बैकअप">Data Backup</h3>
+      <p data-en="Your records are saved on this browser." data-hi="आपका रिकॉर्ड इसी ब्राउज़र में सेव होता है।">Your records are saved on this browser.</p>
+      <button id="exportFitnessData" type="button" data-en="Export Backup" data-hi="बैकअप निकालें">Export Backup</button>
+      <label><span data-en="Import Backup" data-hi="बैकअप वापस डालें">Import Backup</span>
+        <input id="importFitnessData" type="file" accept=".json,application/json"></label>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= HYDRATION PAGE ================= -->
+<section id="hydrationHub" hidden>
+
+  <div class="page-header">
+    <button id="closeHydrationHub" type="button" data-i18n="back">← Back</button>
+    <div>
+      <p class="today-date"></p>
+      <span class="section-subtitle" data-i18n="dailyWater">DAILY WATER TRACKER</span>
+      <h2 data-i18n="hydrationTitle">Hydration Hub 💧</h2>
+    </div>
+  </div>
+
+  <section id="waterTracker" class="water-tracker">
+
+    <div class="water-heading">
+      <span data-i18n="smartHydration">SMART HYDRATION</span>
+      <h2 data-i18n="waterTracker">Water Tracker</h2>
+      <p data-i18n="waterDesc">Track your daily water intake.</p>
+    </div>
+
+    <div class="water-main">
+      <div class="water-ring" id="wtRing">
+        <div class="water-ring-inner">
+          <h2 id="wtPercent">0%</h2>
+          <span data-i18n="completed">Completed</span>
+        </div>
+      </div>
+
+      <div class="water-stats">
+        <div class="water-stat">
+          <span data-i18n="consumed">Consumed</span>
+          <strong id="wtConsumed">0 ml</strong>
+        </div>
+        <div class="water-stat">
+          <span data-i18n="remaining">Remaining</span>
+          <strong id="wtRemaining">2000 ml</strong>
+        </div>
+        <div class="water-stat">
+          <span data-i18n="dailyGoal">Daily Goal</span>
+          <strong id="wtGoalDisplay">2000 ml</strong>
+        </div>
+      </div>
+    </div>
+
+    <p id="wtMessage" data-i18n="startHydration">Start your hydration journey! 💧</p>
+
+    <div class="water-add-section">
+      <h3 data-i18n="quickAddWater">Quick Add Water</h3>
+
+      <div class="water-quick-buttons">
+        <button class="wt-add" data-ml="150" type="button">+150 ml</button>
+        <button class="wt-add" data-ml="250" type="button">+250 ml</button>
+        <button class="wt-add" data-ml="500" type="button">+500 ml</button>
+        <button class="wt-add" data-ml="750" type="button">+750 ml</button>
+      </div>
+
+      <div class="water-custom">
+        <input id="wtCustomInput" type="number" min="1" max="5000" placeholder="Enter amount in ml" data-i18n-placeholder="enterWater">
+        <button id="wtCustomAdd" type="button" data-i18n="addWater">Add Water</button>
+      </div>
+    </div>
+
+    <div class="water-goal-section">
+      <h3 data-i18n="goalSettings">Daily Goal Settings</h3>
+      <div class="water-custom">
+        <input id="wtGoalInput" type="number" min="250" max="10000" step="50" placeholder="Daily goal in ml" data-i18n-placeholder="goalPlaceholder">
+        <button id="wtSaveGoal" type="button" data-i18n="saveGoal">Save Goal</button>
+      </div>
+    </div>
+
+    <button id="wtUndo" type="button" data-i18n="undo">↩ Undo Last Entry</button>
+
+    <div class="water-history-section">
+      <h3 data-i18n="waterHistory">Today's Water History</h3>
+      <div id="wtHistory"></div>
+    </div>
+
+  </section>
+
+  <!-- HYDRATION ANALYTICS -->
+  <section id="hydrationAnalytics" class="hydration-analytics">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-subtitle" data-i18n="waterRecord">YOUR WATER RECORD</span>
+        <h2 data-i18n="hydrationAnalyticsTitle">Hydration Analytics</h2>
+      </div>
+    </div>
+
+    <div class="analytics-summary">
+      <div class="analytics-card">
+        <span data-i18n="averageIntake">Average Intake</span>
+        <strong id="wtAverage">0 ml</strong>
+      </div>
+      <div class="analytics-card">
+        <span data-i18n="goalCompleted">Goal Completed</span>
+        <strong id="wtGoalDays">0 / 7</strong>
+      </div>
+    </div>
+
+    <div class="analytics-period">
+      <button class="wt-period active" data-period="7" type="button" data-i18n="sevenDays">7 Days</button>
+      <button class="wt-period" data-period="15" type="button" data-i18n="fifteenDays">15 Days</button>
+    </div>
+
+    <div class="water-chart-wrapper">
+      <div id="wtChart" class="water-chart"></div>
+    </div>
+
+  </section>
+</section>
+
+<!-- ================= MY WORKOUT PAGE ================= -->
+<section id="workoutPage" hidden>
+  <div class="page-header">
+    <button id="closeWorkout" type="button" data-i18n="back">← Back</button>
+    <h2 id="workoutTitle">My Workout</h2>
+  </div>
+  <div id="workoutContent"></div>
+</section>
+
+<!-- (Sleep Tracker and My Progress pages are created automatically by app.js) -->
+
+<!-- ================= PERSONAL FITNESS PROFILE ================= -->
+<section id="fitnessProfilePage" hidden>
+
+  <div class="page-header">
+    <button id="closeFitnessProfile" type="button" data-i18n="back">← Back</button>
+    <div>
+      <span class="section-subtitle" data-i18n="personalFitness">PERSONAL FITNESS SYSTEM</span>
+      <h2 data-i18n="myFitnessPlan">My Fitness Plan</h2>
+    </div>
+  </div>
+
+  <div class="fitness-intro">
+    <h2 data-i18n="createPersonalPlan">Create Your Personal Plan ⚡</h2>
+    <p data-i18n="personalPlanDesc">Get activity guidance based on your preferences and daily routine.</p>
+  </div>
+
+  <form id="fitnessProfileForm">
+
+    <!-- 01 PERSONAL INFORMATION -->
+    <div class="form-section">
+      <h3 data-i18n="personalInfo">01. Personal Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="fpName" data-i18n="name">Your Name</label>
+          <input id="fpName" type="text" maxlength="60">
+        </div>
+
+        <div class="form-group">
+          <label for="fpAge" data-i18n="age">Age</label>
+          <input id="fpAge" name="age" type="number" min="1" max="120" required placeholder="Your age">
+        </div>
+
+        <div class="form-group">
+          <label for="fpGender" data-i18n="gender">Gender</label>
+          <select id="fpGender" name="gender">
+            <option value="" data-i18n="select">Select</option>
+            <option value="Male" data-i18n="male">Male</option>
+            <option value="Female" data-i18n="female">Female</option>
+            <option value="Other" data-i18n="other">Other</option>
+            <option value="Prefer not to say" data-i18n="preferNot">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fpHeight" data-i18n="height">Height (cm)</label>
+          <input id="fpHeight" name="height" type="number" min="30" max="250" step="0.1" required placeholder="Height">
+        </div>
+
+        <div class="form-group">
+          <label for="fpWeight" data-i18n="weight">Weight (kg)</label>
+          <input id="fpWeight" name="weight" type="number" min="1" max="500" step="0.1" required placeholder="Weight">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 02 DAILY ACTIVITY -->
+    <div class="form-section">
+      <h3 data-i18n="activityExperience">02. Daily Activity &amp; Experience</h3>
+
+      <div class="form-group">
+        <label for="fpActivity" data-i18n="activityLevel">Daily Activity Level</label>
+        <select id="fpActivity" name="activity" required>
+          <option value="" data-i18n="selectActivity">Select Activity Level</option>
+          <option value="Beginner" data-i18n="beginner">Low Activity</option>
+          <option value="Moderate" data-i18n="moderate">Moderate Activity</option>
+          <option value="Active" data-i18n="active">High Activity</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fpExperience" data-i18n="experience">Workout Experience</label>
+        <select id="fpExperience" name="experience" required>
+          <option value="" data-i18n="selectExperience">Select Experience</option>
+          <option value="Beginner" data-i18n="beginner">Beginner</option>
+          <option value="Intermediate" data-i18n="intermediate">Intermediate</option>
+          <option value="Experienced" data-i18n="experienced">Experienced</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 03 FITNESS GOAL -->
+    <div class="form-section">
+      <h3 data-i18n="chooseGoal">03. Choose Your Fitness Goal</h3>
+      <p data-i18n="goalDesc">Choose the type of activity you prefer.</p>
+
+      <div class="goal-card-grid">
+
+        <label class="goal-card">
+          <input type="radio" name="fpGoalChoice" value="General Fitness" checked>
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="General fitness training" loading="lazy" onerror="this.style.display='none'">
+          <span class="goal-card-content">
+            <strong data-i18n="generalFitness">General Fitness</strong>
+            <small data-i18n="generalFitnessDesc">Healthy and active lifestyle</small>
+          </span>
+        </label>
+
+        <label class="goal-card">
+          <input type="radio" name="fpGoalChoice" value="Strength">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Strength training" loading="lazy" onerror="this.style.display='none'">
+          <span class="goal-card-content">
+            <strong data-i18n="strength">Strength</strong>
+            <small data-i18n="strengthDesc">Strength and proper exercise</small>
+          </span>
+        </label>
+
+        <label class="goal-card">
+          <input type="radio" name="fpGoalChoice" value="Stamina">
+          <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600" alt="Outdoor running" loading="lazy" onerror="this.style.display='none'">
+          <span class="goal-card-content">
+            <strong data-i18n="stamina">Stamina</strong>
+            <small data-i18n="staminaDesc">Endurance and light cardio</small>
+          </span>
+        </label>
+
+        <label class="goal-card">
+          <input type="radio" name="fpGoalChoice" value="Flexibility">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600" alt="Yoga and flexibility" loading="lazy" onerror="this.style.display='none'">
+          <span class="goal-card-content">
+            <strong data-i18n="flexibility">Flexibility</strong>
+            <small data-i18n="flexibilityDesc">Yoga and mobility</small>
+          </span>
+        </label>
+
+        <label class="goal-card">
+          <input type="radio" name="fpGoalChoice" value="Sports Fitness">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600" alt="Sports fitness" loading="lazy" onerror="this.style.display='none'">
+          <span class="goal-card-content">
+            <strong data-i18n="sportsFitness">Sports Fitness</strong>
+            <small data-i18n="sportsFitnessDesc">Sports and activity</small>
+          </span>
+        </label>
+
+      </div>
+
+    </div>
+
+    <!-- WEIGHT GOAL -->
+    <div class="form-section">
+      <div class="form-group">
+        <label for="fpWeightGoal" data-en="Weight goal" data-hi="वजन का लक्ष्य">Weight goal</label>
+        <select id="fpWeightGoal">
+          <option value="auto" data-en="Suggest for me" data-hi="मेरे लिए सुझाएँ">Suggest for me</option>
+          <option value="lose" data-en="Lose weight" data-hi="वजन घटाना">Lose weight</option>
+          <option value="maintain" data-en="Maintain weight" data-hi="वजन बनाए रखना">Maintain weight</option>
+          <option value="gain" data-en="Gain weight" data-hi="वजन बढ़ाना">Gain weight</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 04 WORKOUT LOCATION -->
+    <div class="form-section">
+      <h3 data-i18n="workoutLocation">04. Workout Location</h3>
+      <div class="form-group">
+        <label for="fpLocation" data-i18n="whereExercise">Where do you prefer to exercise?</label>
+        <select id="fpLocation" name="location">
+          <option value="Home" data-i18n="home">Home 🏠</option>
+          <option value="Gym" data-i18n="gym">Gym 🏋️</option>
+          <option value="Outdoor" data-i18n="outdoor">Outdoor 🌳</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 05 SCHEDULE -->
+    <div class="form-section">
+      <h3 data-i18n="schedule">05. Your Schedule</h3>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fpDays" data-i18n="workoutDays">Workout Days Per Week</label>
+          <select id="fpDays" name="days" required>
+            <option value="1" data-i18n="oneDay">1 Day</option>
+            <option value="2" data-i18n="twoDays">2 Days</option>
+            <option value="3" selected data-i18n="threeDays">3 Days</option>
+            <option value="4" data-i18n="fourDays">4 Days</option>
+            <option value="5" data-i18n="fiveDays">5 Days</option>
+            <option value="6" data-i18n="sixDays">6 Days</option>
+            <option value="7" data-i18n="sevenDays">7 Days</option>
+          </select>
+          <small data-i18n="weeklyLimit">A week has a maximum of 7 days.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="fpDuration" data-i18n="planDuration">Plan Duration</label>
+          <select id="fpDuration" name="duration">
+            <option value="7" data-i18n="sevenDays">7 Days</option>
+            <option value="15" data-i18n="fifteenDays">15 Days</option>
+            <option value="30" selected data-i18n="thirtyDays">30 Days</option>
+            <option value="60" data-i18n="sixtyDays">60 Days</option>
+            <option value="90" data-i18n="ninetyDays">90 Days</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 FOOD PREFERENCE -->
+    <div class="form-section">
+      <h3 data-i18n="foodPreference">06. Food Preference</h3>
+      <div class="form-group">
+        <label for="fpFood" data-i18n="yourFood">Vegetarian or Non-Vegetarian?</label>
+        <select id="fpFood" name="food" required>
+          <option value="" data-i18n="selectFood">Select Food Preference</option>
+          <option value="Vegetarian" data-i18n="vegetarian">Vegetarian 🥗</option>
+          <option value="Non-Vegetarian" data-i18n="nonVegetarian">Non-Vegetarian 🍗</option>
+          <option value="Vegan" data-i18n="vegan">Vegan 🌱</option>
+          <option value="Eggetarian" data-i18n="eggetarian">Eggetarian 🥚</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- FOODS TO AVOID -->
+    <div class="form-section">
+      <h3 data-en="Foods to avoid (allergy or choice)" data-hi="जो चीज़ें नहीं खानी (एलर्जी या पसंद)">Foods to avoid (allergy or choice)</h3>
+      <div class="check-grid">
+        <label class="check"><input type="checkbox" name="fpAvoid" value="dairy"> <span data-en="Milk products" data-hi="दूध से बनी चीज़ें">Milk products</span></label>
+        <label class="check"><input type="checkbox" name="fpAvoid" value="peanut"> <span data-en="Peanuts" data-hi="मूंगफली">Peanuts</span></label>
+        <label class="check"><input type="checkbox" name="fpAvoid" value="wheat"> <span data-en="Wheat / oats" data-hi="गेहूँ / ओट्स">Wheat / oats</span></label>
+        <label class="check"><input type="checkbox" name="fpAvoid" value="soy"> <span data-en="Soy" data-hi="सोया">Soy</span></label>
+      </div>
+    </div>
+
+    <!-- 07 HEALTH INFORMATION -->
+    <div class="form-section">
+      <h3 data-i18n="healthInfo">07. Health Information</h3>
+
+      <div class="form-group">
+        <label for="fpHealth" data-i18n="healthConcern">Any health concern?</label>
+        <select id="fpHealth" name="health">
+          <option value="None" data-i18n="noConcern">No known concern</option>
+          <option value="Yes" data-i18n="yes">Yes</option>
+          <option value="Prefer not to say" data-i18n="preferNot">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fpHealthDetails" data-i18n="additionalInfo">Additional Information (Optional)</label>
+        <textarea id="fpHealthDetails" name="healthDetails" rows="3"
+          placeholder="Share anything important for safe activity guidance..."
+          data-i18n-placeholder="healthPlaceholder"></textarea>
+      </div>
+    </div>
+
+    <button class="generate-plan-btn" type="submit" data-i18n="generatePlan">Generate My Fitness Plan ⚡</button>
+
+  </form>
+
+  <!-- RESULT -->
+  <div id="fpResult" hidden></div>
+
+  <!-- PERSONAL PLAN DASHBOARD (hidden until the plan is generated) -->
+  <section id="fpPlanDashboard" hidden>
+
+    <div class="plan-dashboard-heading">
+      <span class="section-subtitle" data-i18n="personalDashboard">YOUR PERSONAL DASHBOARD</span>
+      <h2 data-i18n="myFitnessDashboard">My Fitness Dashboard</h2>
+    </div>
+
+    <div id="fpPlanSummary" class="plan-summary"></div>
+
+    <section class="plan-section" id="myNutritionPlanSection">
+      <div class="plan-section-heading">
+        <span>🥗</span>
+        <div>
+          <small data-i18n="foodNutrition">FOOD &amp; NUTRITION</small>
+          <h2 data-i18n="myNutritionPlan">My Nutrition Plan</h2>
+        </div>
+      </div>
+      <div id="fpNutritionContent"></div>
+    </section>
+
+    <section class="plan-section" id="myWorkoutPlanSection">
+      <div class="plan-section-heading">
+        <span>🏃</span>
+        <div>
+          <small data-i18n="activityExercise">ACTIVITY &amp; EXERCISE</small>
+          <h2 data-i18n="myWorkoutPlan">My Workout Plan</h2>
+        </div>
+      </div>
+      <div id="fpWorkoutContent"></div>
+    </section>
+
+  </section>
+
+</section>
+
+<!-- ================= BOTTOM NAVIGATION ================= -->
+<nav class="bottom-nav">
+  <a href="#top" id="homeNav">
+    <span>🏠</span>
+    <small data-i18n="homeNav">Home</small>
+  </a>
+  <a href="#nutritionSection">
+    <span>🥗</span>
+    <small data-i18n="nutrition">Nutrition</small>
+  </a>
+  <a href="#exerciseSection">
+    <span>🏋️</span>
+    <small data-i18n="workoutNav">Workout</small>
+  </a>
+  <a href="#progressSection">
+    <span>📊</span>
+    <small data-i18n="progress">Progress</small>
+  </a>
+</nav>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+FITNESS PRO - COMPLETE JAVASCRIPT ENGINE
+VERSION 15.0 + WORKOUT GUIDE (combined in one file)
+ENGLISH + HINDI + GUJARATI
+14 CORE FEATURES
+LOCAL STORAGE - NO FIREBASE / NO PAID API
+========================================================= */
+
+"use strict";
+
+/* =========================================================
+1. HELPERS & STORAGE
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const USERS_KEY = "fitnessProUsers";
+const SESSION_KEY = "fitnessProSession";
+const rawGet = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+const users = () => { const list = rawGet(USERS_KEY, []); return Array.isArray(list) ? list : []; };
+const currentUser = users().find(u => u.id === rawGet(SESSION_KEY, null)) || null;
+const SUFFIX = currentUser && !currentUser.first ? "::" + currentUser.id : "";
+
+const STORAGE = {
+  water: "fitnessProWaterV14",
+  waterGoal: "fitnessProWaterGoalV14",
+  sleep: "fitnessProSleepV14",
+  activity: "fitnessProActivityV14",
+  food: "fitnessProFoodV14",
+  profile: "fitnessProProfileV14",
+  language: "fitnessProLanguageV14",
+  plan: "fitnessProPlanV14",
+  weight: "fitnessProWeightV17",
+  done: "fitnessProDoneV16"
+};
+/* language is shared by everyone; all other records belong to one account */
+Object.keys(STORAGE).forEach(k => { if (k !== "language") STORAGE[k] += SUFFIX; });
+
+const today = () => new Date().toLocaleDateString("en-CA");
+
+function readStore(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return (value ? JSON.parse(value) : null) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    showToast("Storage unavailable. Please check browser settings.");
+  }
+}
+
+function safeNumber(value, fallback = 0) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\x22/g, "&quot;")
+    .replace(/\x27/g, "&#39;");
+}
+
+function makeId() {
+  return Date.now() + "-" + Math.floor(Math.random() * 1e9);
+}
+
+function getTodayEntries(key) {
+  const entries = readStore(key, []);
+  return Array.isArray(entries)
+    ? entries.filter(item => item.date === today())
+    : [];
+}
+
+/* =========================================================
+2. LANGUAGE SYSTEM
+========================================================= */
+
+const LANG = {
+  en: {
+    tagline: "Your Fitness Companion",
+    heroTag: "YOUR FITNESS JOURNEY",
+    heroTitle: "Build Healthy Habits. Stay Active.",
+    heroDesc: "Start your fitness journey today.",
+    createPlan: "Create My Fitness Plan →",
+    overview: "YOUR OVERVIEW",
+    dashboard: "My Dashboard",
+    hydration: "Hydration Hub",
+    hydrationDesc: "Track your daily water intake.",
+    openTracker: "Open Tracker →",
+    fitnessPlan: "Fitness Plan",
+    fitnessPlanDesc: "Your personal activity and nutrition guidance.",
+    myPlan: "My Plan →",
+    sleep: "Sleep Tracker",
+    sleepDesc: "Record your sleeping hours.",
+    addSleep: "Add Sleep",
+    activity: "Daily Activity",
+    activityDesc: "Record your daily movement.",
+    addActivity: "Add Activity",
+    workouts: "Workouts",
+    workoutsDesc: "Explore your exercise library.",
+    exploreWorkouts: "Explore Workouts",
+    foodHabits: "HEALTHY FOOD HABITS",
+    nutrition: "My Nutrition",
+    foodJournal: "Food Journal",
+    foodJournalDesc: "Keep a record of your daily meals.",
+    addFood: "Add Food +",
+    proteinGuide: "Protein Guide",
+    proteinDesc: "Learn about protein-rich foods.",
+    exploreFoods: "Explore Foods →",
+    moveBetter: "MOVE BETTER",
+    exerciseLibrary: "Exercise Library",
+    yourActivity: "YOUR ACTIVITY",
+    progress: "My Progress",
+    activitySummary: "Activity Summary",
+    activitySummaryDesc: "View your activity records.",
+    viewProgress: "View Progress",
+    personalDetails: "PERSONAL DETAILS",
+    myProfile: "My Profile",
+    profilePrompt: "Create your profile.",
+    editProfile: "Edit Profile",
+    back: "← Back",
+    dailyWater: "DAILY WATER TRACKER",
+    hydrationTitle: "Hydration Hub 💧",
+    smartHydration: "SMART HYDRATION",
+    waterTracker: "Water Tracker",
+    waterDesc: "Track your daily water intake.",
+    completed: "Completed",
+    consumed: "Consumed",
+    remaining: "Remaining",
+    dailyGoal: "Daily Goal",
+    startHydration: "Start your hydration journey! 💧",
+    quickAddWater: "Quick Add Water",
+    enterWater: "Enter amount in ml",
+    addWater: "Add Water",
+    goalSettings: "Daily Goal Settings",
+    goalPlaceholder: "Daily goal in ml",
+    saveGoal: "Save Goal",
+    undo: "↩ Undo Last Entry",
+    waterHistory: "Today's Water History",
+    waterRecord: "YOUR WATER RECORD",
+    hydrationAnalyticsTitle: "Hydration Analytics",
+    averageIntake: "Average Intake",
+    goalCompleted: "Goal Completed",
+    sevenDays: "7 Days",
+    fifteenDays: "15 Days",
+    personalFitness: "PERSONAL FITNESS SYSTEM",
+    myFitnessPlan: "My Fitness Plan",
+    createPersonalPlan: "Create Your Personal Plan ⚡",
+    personalPlanDesc: "Get activity guidance based on your preferences and daily routine.",
+    personalInfo: "01. Personal Information",
+    age: "Age",
+    gender: "Gender",
+    select: "Select",
+    male: "Male",
+    female: "Female",
+    other: "Other",
+    preferNot: "Prefer not to say",
+    height: "Height (cm)",
+    weight: "Weight (kg)",
+    activityExperience: "02. Daily Activity & Experience",
+    activityLevel: "Daily Activity Level",
+    selectActivity: "Select Activity Level",
+    beginner: "Beginner",
+    moderate: "Moderate Activity",
+    active: "High Activity",
+    experience: "Workout Experience",
+    selectExperience: "Select Experience",
+    intermediate: "Intermediate",
+    experienced: "Experienced",
+    chooseGoal: "03. Choose Your Fitness Goal",
+    goalDesc: "Choose the type of activity you prefer.",
+    generalFitness: "General Fitness",
+    generalFitnessDesc: "Healthy and active lifestyle",
+    strength: "Strength",
+    strengthDesc: "Strength and proper exercise",
+    stamina: "Stamina",
+    staminaDesc: "Endurance and light cardio",
+    flexibility: "Flexibility",
+    flexibilityDesc: "Yoga and mobility",
+    sportsFitness: "Sports Fitness",
+    sportsFitnessDesc: "Sports and activity",
+    workoutLocation: "04. Workout Location",
+    whereExercise: "Where do you prefer to exercise?",
+    home: "Home 🏠",
+    gym: "Gym 🏋️",
+    outdoor: "Outdoor 🌳",
+    schedule: "05. Your Schedule",
+    workoutDays: "Workout Days Per Week",
+    oneDay: "1 Day",
+    twoDays: "2 Days",
+    threeDays: "3 Days",
+    fourDays: "4 Days",
+    fiveDays: "5 Days",
+    sixDays: "6 Days",
+    weeklyLimit: "A week has a maximum of 7 days.",
+    planDuration: "Plan Duration",
+    thirtyDays: "30 Days",
+    sixtyDays: "60 Days",
+    ninetyDays: "90 Days",
+    foodPreference: "06. Food Preference",
+    yourFood: "Vegetarian or Non-Vegetarian?",
+    selectFood: "Select Food Preference",
+    vegetarian: "Vegetarian 🥗",
+    nonVegetarian: "Non-Vegetarian 🍗",
+    vegan: "Vegan 🌱",
+    eggetarian: "Eggetarian 🥚",
+    healthInfo: "07. Health Information",
+    healthConcern: "Any health concern?",
+    noConcern: "No known concern",
+    yes: "Yes",
+    additionalInfo: "Additional Information (Optional)",
+    healthPlaceholder: "Optional information",
+    generatePlan: "Generate My Fitness Plan ⚡",
+    personalDashboard: "YOUR PERSONAL DASHBOARD",
+    myFitnessDashboard: "My Fitness Dashboard",
+    foodNutrition: "FOOD & NUTRITION",
+    myNutritionPlan: "My Nutrition Plan",
+    activityExercise: "ACTIVITY & EXERCISE",
+    myWorkoutPlan: "My Workout Plan",
+    homeNav: "Home",
+    workoutNav: "Workout",
+    name: "Your Name",
+    enterName: "Enter your name",
+    bmi: "BMI",
+    calories: "Estimated Daily Calories",
+    protein: "Protein Guidance",
+    waterNeed: "Water Guidance",
+    guidance: "Personal Guidance",
+    notMedical: "This is general educational information, not a medical diagnosis.",
+    minorNotice: "For people under 18, adult BMI categories and calorie/protein targets are not appropriate. Ask a qualified healthcare professional for individual guidance.",
+    adultNotice: "These are rough estimates, not medical prescriptions. Individual needs vary.",
+    foodSaved: "Food entry saved!",
+    sleepSaved: "Sleep record saved!",
+    activitySaved: "Activity record saved!",
+    profileSaved: "Profile saved!",
+    planSaved: "Your plan has been created!",
+    noRecords: "No records yet.",
+    delete: "Delete",
+    close: "Close",
+    proteinFoods: "Protein-rich foods",
+    progressReport: "Progress Report",
+    totalEntries: "Total records",
+    minutes: "minutes",
+    hours: "hours",
+    ml: "ml"
+  },
+
+  hi: {
+    tagline: "आपका फिटनेस साथी",
+    heroTag: "आपकी फिटनेस यात्रा",
+    heroTitle: "अच्छी आदतें बनाएँ। सक्रिय रहें।",
+    heroDesc: "आज अपनी फिटनेस यात्रा शुरू करें।",
+    createPlan: "मेरा फिटनेस प्लान बनाएँ →",
+    overview: "आपका अवलोकन",
+    dashboard: "मेरा डैशबोर्ड",
+    hydration: "वॉटर ट्रैकर",
+    hydrationDesc: "रोज़ाना पानी का रिकॉर्ड रखें।",
+    openTracker: "ट्रैकर खोलें →",
+    fitnessPlan: "फिटनेस प्लान",
+    fitnessPlanDesc: "आपकी गतिविधि और भोजन संबंधी मार्गदर्शन।",
+    myPlan: "मेरा प्लान →",
+    sleep: "स्लीप ट्रैकर",
+    sleepDesc: "अपनी नींद का रिकॉर्ड रखें।",
+    addSleep: "नींद जोड़ें",
+    activity: "दैनिक गतिविधि",
+    activityDesc: "अपनी दैनिक गतिविधि दर्ज करें।",
+    addActivity: "गतिविधि जोड़ें",
+    workouts: "वर्कआउट",
+    workoutsDesc: "व्यायाम लाइब्रेरी देखें।",
+    exploreWorkouts: "व्यायाम देखें",
+    foodHabits: "स्वस्थ भोजन की आदतें",
+    nutrition: "मेरा पोषण",
+    foodJournal: "फूड जर्नल",
+    foodJournalDesc: "अपने भोजन का रिकॉर्ड रखें।",
+    addFood: "भोजन जोड़ें +",
+    proteinGuide: "प्रोटीन गाइड",
+    proteinDesc: "प्रोटीन वाले खाद्य पदार्थ जानें।",
+    exploreFoods: "खाद्य पदार्थ देखें →",
+    moveBetter: "बेहतर तरीके से सक्रिय रहें",
+    exerciseLibrary: "व्यायाम लाइब्रेरी",
+    yourActivity: "आपकी गतिविधि",
+    progress: "मेरी प्रगति",
+    activitySummary: "गतिविधि सारांश",
+    activitySummaryDesc: "अपनी गतिविधियों का रिकॉर्ड देखें।",
+    viewProgress: "प्रगति देखें",
+    personalDetails: "व्यक्तिगत जानकारी",
+    myProfile: "मेरी प्रोफाइल",
+    profilePrompt: "अपनी प्रोफाइल बनाएँ।",
+    editProfile: "प्रोफाइल बदलें",
+    back: "← वापस",
+    dailyWater: "दैनिक पानी ट्रैकर",
+    hydrationTitle: "वॉटर ट्रैकर 💧",
+    smartHydration: "स्मार्ट हाइड्रेशन",
+    waterTracker: "वॉटर ट्रैकर",
+    waterDesc: "रोज़ाना पानी का रिकॉर्ड रखें।",
+    completed: "पूरा हुआ",
+    consumed: "पिया गया",
+    remaining: "बाकी",
+    dailyGoal: "दैनिक लक्ष्य",
+    startHydration: "पानी का रिकॉर्ड शुरू करें! 💧",
+    quickAddWater: "पानी जल्दी जोड़ें",
+    enterWater: "मात्रा ml में लिखें",
+    addWater: "पानी जोड़ें",
+    goalSettings: "दैनिक लक्ष्य सेटिंग",
+    goalPlaceholder: "दैनिक लक्ष्य ml में",
+    saveGoal: "लक्ष्य सेव करें",
+    undo: "↩ पिछली एंट्री हटाएँ",
+    waterHistory: "आज का पानी रिकॉर्ड",
+    waterRecord: "आपका पानी रिकॉर्ड",
+    hydrationAnalyticsTitle: "हाइड्रेशन विश्लेषण",
+    averageIntake: "औसत मात्रा",
+    goalCompleted: "लक्ष्य पूरा",
+    sevenDays: "7 दिन",
+    fifteenDays: "15 दिन",
+    personalFitness: "व्यक्तिगत फिटनेस सिस्टम",
+    myFitnessPlan: "मेरा फिटनेस प्लान",
+    createPersonalPlan: "अपना व्यक्तिगत प्लान बनाएँ ⚡",
+    personalPlanDesc: "अपनी पसंद और दिनचर्या के अनुसार गतिविधि मार्गदर्शन पाएँ।",
+    personalInfo: "01. व्यक्तिगत जानकारी",
+    age: "उम्र",
+    gender: "लिंग",
+    select: "चुनें",
+    male: "पुरुष",
+    female: "महिला",
+    other: "अन्य",
+    preferNot: "बताना नहीं चाहते",
+    height: "लंबाई (cm)",
+    weight: "वर्तमान वजन (kg)",
+    activityExperience: "02. दैनिक गतिविधि और अनुभव",
+    activityLevel: "दैनिक गतिविधि स्तर",
+    selectActivity: "गतिविधि स्तर चुनें",
+    beginner: "शुरुआती",
+    moderate: "मध्यम गतिविधि",
+    active: "अधिक गतिविधि",
+    experience: "व्यायाम का अनुभव",
+    selectExperience: "अनुभव चुनें",
+    intermediate: "मध्यम",
+    experienced: "अनुभवी",
+    chooseGoal: "03. अपना फिटनेस लक्ष्य चुनें",
+    goalDesc: "अपनी पसंद की गतिविधि चुनें।",
+    generalFitness: "सामान्य फिटनेस",
+    generalFitnessDesc: "स्वस्थ और सक्रिय जीवनशैली",
+    strength: "ताकत",
+    strengthDesc: "ताकत और सही व्यायाम",
+    stamina: "स्टैमिना",
+    staminaDesc: "सहनशक्ति और हल्का कार्डियो",
+    flexibility: "लचीलापन",
+    flexibilityDesc: "योग और मोबिलिटी",
+    sportsFitness: "खेल फिटनेस",
+    sportsFitnessDesc: "खेल और गतिविधि",
+    workoutLocation: "04. व्यायाम की जगह",
+    whereExercise: "आप कहाँ व्यायाम करना पसंद करते हैं?",
+    home: "घर 🏠",
+    gym: "जिम 🏋️",
+    outdoor: "बाहर 🌳",
+    schedule: "05. आपका शेड्यूल",
+    workoutDays: "सप्ताह में व्यायाम के दिन",
+    oneDay: "1 दिन",
+    twoDays: "2 दिन",
+    threeDays: "3 दिन",
+    fourDays: "4 दिन",
+    fiveDays: "5 दिन",
+    sixDays: "6 दिन",
+    weeklyLimit: "एक सप्ताह में अधिकतम 7 दिन होते हैं।",
+    planDuration: "प्लान की अवधि",
+    thirtyDays: "30 दिन",
+    sixtyDays: "60 दिन",
+    ninetyDays: "90 दिन",
+    foodPreference: "06. भोजन की पसंद",
+    yourFood: "शाकाहारी या मांसाहारी?",
+    selectFood: "भोजन की पसंद चुनें",
+    vegetarian: "शाकाहारी 🥗",
+    nonVegetarian: "मांसाहारी 🍗",
+    vegan: "वीगन 🌱",
+    eggetarian: "अंडा खाने वाले 🥚",
+    healthInfo: "07. स्वास्थ्य जानकारी",
+    healthConcern: "कोई स्वास्थ्य समस्या?",
+    noConcern: "कोई ज्ञात समस्या नहीं",
+    yes: "हाँ",
+    additionalInfo: "अतिरिक्त जानकारी (वैकल्पिक)",
+    healthPlaceholder: "वैकल्पिक जानकारी",
+    generatePlan: "मेरा फिटनेस प्लान बनाएँ ⚡",
+    personalDashboard: "आपका व्यक्तिगत डैशबोर्ड",
+    myFitnessDashboard: "मेरा फिटनेस डैशबोर्ड",
+    foodNutrition: "भोजन और पोषण",
+    myNutritionPlan: "मेरा पोषण प्लान",
+    activityExercise: "गतिविधि और व्यायाम",
+    myWorkoutPlan: "मेरा व्यायाम प्लान",
+    homeNav: "होम",
+    workoutNav: "व्यायाम",
+    name: "आपका नाम",
+    enterName: "अपना नाम लिखें",
+    bmi: "BMI",
+    calories: "अनुमानित दैनिक कैलोरी",
+    protein: "प्रोटीन मार्गदर्शन",
+    waterNeed: "पानी संबंधी मार्गदर्शन",
+    guidance: "व्यक्तिगत मार्गदर्शन",
+    notMedical: "यह सामान्य शैक्षणिक जानकारी है, चिकित्सा निदान नहीं।",
+    minorNotice: "18 वर्ष से कम उम्र के लोगों के लिए वयस्क BMI श्रेणियाँ और कैलोरी/प्रोटीन लक्ष्य उपयुक्त नहीं हैं। व्यक्तिगत सलाह के लिए योग्य स्वास्थ्य विशेषज्ञ से बात करें।",
+    adultNotice: "ये केवल मोटे अनुमान हैं, चिकित्सा निर्देश नहीं। ज़रूरतें अलग-अलग हो सकती हैं।",
+    foodSaved: "भोजन सेव हो गया!",
+    sleepSaved: "नींद का रिकॉर्ड सेव हो गया!",
+    activitySaved: "गतिविधि सेव हो गई!",
+    profileSaved: "प्रोफाइल सेव हो गई!",
+    planSaved: "आपका प्लान बन गया!",
+    noRecords: "अभी कोई रिकॉर्ड नहीं है।",
+    delete: "हटाएँ",
+    close: "बंद करें",
+    proteinFoods: "प्रोटीन वाले खाद्य पदार्थ",
+    progressReport: "प्रगति रिपोर्ट",
+    totalEntries: "कुल रिकॉर्ड",
+    minutes: "मिनट",
+    hours: "घंटे",
+    ml: "ml"
+  }
+};
+
+/* ================= GUJARATI ================= */
+LANG.gu = Object.fromEntries([
+  ["tagline", "તમારો ફિટનેસ સાથી"],
+  ["heroTag", "તમારી ફિટનેસ સફર"],
+  ["heroTitle", "સારી આદતો બનાવો. સક્રિય રહો."],
+  ["heroDesc", "આજે જ તમારી ફિટનેસ સફર શરૂ કરો."],
+  ["createPlan", "મારો ફિટનેસ પ્લાન બનાવો →"],
+  ["overview", "તમારી ઝાંખી"],
+  ["dashboard", "મારું ડેશબોર્ડ"],
+  ["hydration", "પાણી ટ્રેકર"],
+  ["hydrationDesc", "રોજ કેટલું પાણી પીધું તે નોંધો."],
+  ["openTracker", "ટ્રેકર ખોલો →"],
+  ["fitnessPlan", "ફિટનેસ પ્લાન"],
+  ["fitnessPlanDesc", "તમારી કસરત અને ખોરાકનું માર્ગદર્શન."],
+  ["myPlan", "મારો પ્લાન →"],
+  ["sleep", "ઊંઘ ટ્રેકર"],
+  ["sleepDesc", "ઊંઘના કલાક નોંધો."],
+  ["addSleep", "ઊંઘ ઉમેરો"],
+  ["activity", "રોજની પ્રવૃત્તિ"],
+  ["activityDesc", "રોજની હલનચલન નોંધો."],
+  ["addActivity", "પ્રવૃત્તિ ઉમેરો"],
+  ["workouts", "કસરત"],
+  ["workoutsDesc", "કસરતની યાદી જુઓ."],
+  ["exploreWorkouts", "કસરત જુઓ"],
+  ["foodHabits", "સ્વસ્થ ખાવાની આદતો"],
+  ["nutrition", "મારો આહાર"],
+  ["foodJournal", "ફૂડ ડાયરી"],
+  ["foodJournalDesc", "રોજના ભોજનની નોંધ રાખો."],
+  ["addFood", "ભોજન ઉમેરો +"],
+  ["proteinGuide", "પ્રોટીન ગાઇડ"],
+  ["proteinDesc", "પ્રોટીનવાળા ખોરાક વિશે જાણો."],
+  ["exploreFoods", "ખોરાક જુઓ →"],
+  ["moveBetter", "સક્રિય રહો"],
+  ["exerciseLibrary", "કસરત લાઇબ્રેરી"],
+  ["yourActivity", "તમારી પ્રવૃત્તિ"],
+  ["progress", "મારી પ્રગતિ"],
+  ["activitySummary", "પ્રવૃત્તિનો સારાંશ"],
+  ["activitySummaryDesc", "તમારા રેકોર્ડ જુઓ."],
+  ["viewProgress", "પ્રગતિ જુઓ"],
+  ["personalDetails", "વ્યક્તિગત માહિતી"],
+  ["myProfile", "મારી પ્રોફાઇલ"],
+  ["profilePrompt", "તમારી પ્રોફાઇલ બનાવો."],
+  ["editProfile", "પ્રોફાઇલ બદલો"],
+  ["back", "← પાછા"],
+  ["dailyWater", "રોજનું પાણી ટ્રેકર"],
+  ["hydrationTitle", "પાણી ટ્રેકર 💧"],
+  ["smartHydration", "સ્માર્ટ હાઇડ્રેશન"],
+  ["waterTracker", "પાણી ટ્રેકર"],
+  ["waterDesc", "રોજ કેટલું પાણી પીધું તે નોંધો."],
+  ["completed", "પૂર્ણ"],
+  ["consumed", "પીધું"],
+  ["remaining", "બાકી"],
+  ["dailyGoal", "રોજનું લક્ષ્ય"],
+  ["startHydration", "પાણીની નોંધ શરૂ કરો! 💧"],
+  ["quickAddWater", "ઝડપથી પાણી ઉમેરો"],
+  ["enterWater", "ml માં માત્રા લખો"],
+  ["addWater", "પાણી ઉમેરો"],
+  ["goalSettings", "રોજના લક્ષ્યનું સેટિંગ"],
+  ["goalPlaceholder", "રોજનું લક્ષ્ય ml માં"],
+  ["saveGoal", "લક્ષ્ય સેવ કરો"],
+  ["undo", "↩ છેલ્લી એન્ટ્રી કાઢો"],
+  ["waterHistory", "આજના પાણીની નોંધ"],
+  ["waterRecord", "તમારો પાણી રેકોર્ડ"],
+  ["hydrationAnalyticsTitle", "પાણીનું વિશ્લેષણ"],
+  ["averageIntake", "સરેરાશ માત્રા"],
+  ["goalCompleted", "લક્ષ્ય પૂરું"],
+  ["sevenDays", "7 દિવસ"],
+  ["fifteenDays", "15 દિવસ"],
+  ["personalFitness", "વ્યક્તિગત ફિટનેસ સિસ્ટમ"],
+  ["myFitnessPlan", "મારો ફિટનેસ પ્લાન"],
+  ["createPersonalPlan", "તમારો પોતાનો પ્લાન બનાવો ⚡"],
+  ["personalPlanDesc", "તમારી પસંદ અને દિનચર્યા મુજબ માર્ગદર્શન મેળવો."],
+  ["personalInfo", "01. વ્યક્તિગત માહિતી"],
+  ["age", "ઉંમર"],
+  ["gender", "લિંગ"],
+  ["select", "પસંદ કરો"],
+  ["male", "પુરુષ"],
+  ["female", "સ્ત્રી"],
+  ["other", "અન્ય"],
+  ["preferNot", "કહેવા નથી માંગતા"],
+  ["height", "ઊંચાઈ (cm)"],
+  ["weight", "વજન (kg)"],
+  ["activityExperience", "02. રોજની પ્રવૃત્તિ અને અનુભવ"],
+  ["activityLevel", "રોજની પ્રવૃત્તિનું સ્તર"],
+  ["selectActivity", "પ્રવૃત્તિ સ્તર પસંદ કરો"],
+  ["beginner", "શરૂઆત કરનાર"],
+  ["moderate", "મધ્યમ પ્રવૃત્તિ"],
+  ["active", "વધુ પ્રવૃત્તિ"],
+  ["experience", "કસરતનો અનુભવ"],
+  ["selectExperience", "અનુભવ પસંદ કરો"],
+  ["intermediate", "મધ્યમ"],
+  ["experienced", "અનુભવી"],
+  ["chooseGoal", "03. તમારું ફિટનેસ લક્ષ્ય પસંદ કરો"],
+  ["goalDesc", "તમને ગમતી પ્રવૃત્તિ પસંદ કરો."],
+  ["generalFitness", "સામાન્ય ફિટનેસ"],
+  ["generalFitnessDesc", "સ્વસ્થ અને સક્રિય જીવન"],
+  ["strength", "તાકાત"],
+  ["strengthDesc", "તાકાત અને સાચી કસરત"],
+  ["stamina", "સ્ટેમિના"],
+  ["staminaDesc", "સહનશક્તિ અને હળવું કાર્ડિયો"],
+  ["flexibility", "લવચીકતા"],
+  ["flexibilityDesc", "યોગ અને સ્ટ્રેચિંગ"],
+  ["sportsFitness", "રમતગમત ફિટનેસ"],
+  ["sportsFitnessDesc", "રમત અને પ્રવૃત્તિ"],
+  ["workoutLocation", "04. કસરતની જગ્યા"],
+  ["whereExercise", "તમને ક્યાં કસરત કરવી ગમે છે?"],
+  ["home", "ઘર 🏠"],
+  ["gym", "જિમ 🏋️"],
+  ["outdoor", "બહાર 🌳"],
+  ["schedule", "05. તમારું સમયપત્રક"],
+  ["workoutDays", "અઠવાડિયામાં કસરતના દિવસ"],
+  ["oneDay", "1 દિવસ"],
+  ["twoDays", "2 દિવસ"],
+  ["threeDays", "3 દિવસ"],
+  ["fourDays", "4 દિવસ"],
+  ["fiveDays", "5 દિવસ"],
+  ["sixDays", "6 દિવસ"],
+  ["weeklyLimit", "અઠવાડિયામાં વધુમાં વધુ 7 દિવસ હોય."],
+  ["planDuration", "પ્લાનનો સમય"],
+  ["thirtyDays", "30 દિવસ"],
+  ["sixtyDays", "60 દિવસ"],
+  ["ninetyDays", "90 દિવસ"],
+  ["foodPreference", "06. ખોરાકની પસંદ"],
+  ["yourFood", "શાકાહારી કે માંસાહારી?"],
+  ["selectFood", "ખોરાકની પસંદ કરો"],
+  ["vegetarian", "શાકાહારી 🥗"],
+  ["nonVegetarian", "માંસાહારી 🍗"],
+  ["vegan", "વીગન 🌱"],
+  ["eggetarian", "ઈંડાં ખાનાર 🥚"],
+  ["healthInfo", "07. આરોગ્ય માહિતી"],
+  ["healthConcern", "કોઈ આરોગ્ય સમસ્યા?"],
+  ["noConcern", "કોઈ જાણીતી સમસ્યા નથી"],
+  ["yes", "હા"],
+  ["additionalInfo", "વધારાની માહિતી (વૈકલ્પિક)"],
+  ["healthPlaceholder", "વૈકલ્પિક માહિતી"],
+  ["generatePlan", "મારો ફિટનેસ પ્લાન બનાવો ⚡"],
+  ["personalDashboard", "તમારું વ્યક્તિગત ડેશબોર્ડ"],
+  ["myFitnessDashboard", "મારું ફિટનેસ ડેશબોર્ડ"],
+  ["foodNutrition", "ખોરાક અને પોષણ"],
+  ["myNutritionPlan", "મારો ડાયટ પ્લાન"],
+  ["activityExercise", "પ્રવૃત્તિ અને કસરત"],
+  ["myWorkoutPlan", "મારો કસરત પ્લાન"],
+  ["homeNav", "હોમ"],
+  ["workoutNav", "કસરત"],
+  ["name", "તમારું નામ"],
+  ["enterName", "તમારું નામ લખો"],
+  ["bmi", "BMI"],
+  ["calories", "અંદાજિત રોજની કેલરી"],
+  ["protein", "રોજનું પ્રોટીન"],
+  ["waterNeed", "રોજનું પાણી"],
+  ["guidance", "વ્યક્તિગત માર્ગદર્શન"],
+  ["notMedical", "આ સામાન્ય માહિતી છે, તબીબી નિદાન નથી."],
+  ["minorNotice", "18 વર્ષથી નાની ઉંમર માટે કેલરી કે વજનનું લક્ષ્ય બતાવવું યોગ્ય નથી. ડૉક્ટર કે ડાયટિશિયનની સલાહ લો."],
+  ["adultNotice", "આ અંદાજ છે, તબીબી સલાહ નથી. દરેકની જરૂરિયાત અલગ હોય છે."],
+  ["foodSaved", "ભોજન સેવ થયું!"],
+  ["sleepSaved", "ઊંઘ સેવ થઈ!"],
+  ["activitySaved", "પ્રવૃત્તિ સેવ થઈ!"],
+  ["profileSaved", "પ્રોફાઇલ સેવ થઈ!"],
+  ["planSaved", "તમારો પ્લાન બની ગયો!"],
+  ["noRecords", "હજી કોઈ રેકોર્ડ નથી."],
+  ["delete", "કાઢો"],
+  ["close", "બંધ કરો"],
+  ["proteinFoods", "પ્રોટીનવાળા ખોરાક"],
+  ["progressReport", "પ્રગતિ રિપોર્ટ"],
+  ["totalEntries", "કુલ રેકોર્ડ"],
+  ["minutes", "મિનિટ"],
+  ["hours", "કલાક"],
+  ["ml", "ml"]
+]);
+const GU_TEXT = Object.fromEntries([
+  ["See my exercises", "મારી કસરત જુઓ"],
+  ["Weight goal", "વજનનું લક્ષ્ય"],
+  ["Suggest for me", "મારા માટે સૂચવો"],
+  ["Lose weight", "વજન ઘટાડવું"],
+  ["Maintain weight", "વજન જાળવવું"],
+  ["Gain weight", "વજન વધારવું"],
+  ["Milk products", "દૂધની વસ્તુઓ"],
+  ["Peanuts", "મગફળી"],
+  ["Wheat / oats", "ઘઉં / ઓટ્સ"],
+  ["Soy", "સોયા"],
+  ["Foods to avoid (allergy or choice)", "જે વસ્તુ નથી ખાવી (એલર્જી કે પસંદ)"],
+  ["Data Backup", "ડેટા બેકઅપ"],
+  ["Your records are saved on this browser.", "તમારો રેકોર્ડ આ બ્રાઉઝરમાં સેવ થાય છે."],
+  ["Export Backup", "બેકઅપ કાઢો"],
+  ["Import Backup", "બેકઅપ પાછું નાખો"],
+  ["Low Activity", "ઓછી પ્રવૃત્તિ"],
+  ["Save", "સેવ કરો"],
+  ["Enter a valid amount (1–5000 ml).", "સાચી માત્રા લખો (1–5000 ml)."],
+  ["Water goal saved!", "પાણીનું લક્ષ્ય સેવ થયું!"],
+  ["Daily goal reached! 💧", "આજનું લક્ષ્ય પૂરું! 💧"],
+  ["Keep your water record updated. 💧", "પાણીની નોંધ ઉમેરતા રહો. 💧"],
+  ["Choose a goal between 250 and 10000 ml.", "250 થી 10000 ml વચ્ચે લક્ષ્ય રાખો."],
+  ["No entry to undo.", "કાઢવા માટે કોઈ એન્ટ્રી નથી."],
+  [" hrs", " કલાક"],
+  [" min", " મિનિટ"],
+  ["Hours slept", "કેટલા કલાક ઊંઘ્યા"],
+  ["Enter valid hours (max 24 per day).", "સાચા કલાક લખો (દિવસમાં વધુમાં વધુ 24)."],
+  ["Activity type", "પ્રવૃત્તિનો પ્રકાર"],
+  ["Walking, cycling…", "ચાલવું, સાયકલ…"],
+  ["Enter a valid duration.", "સાચો સમય લખો."],
+  ["Breakfast", "સવારનો નાસ્તો"],
+  ["Lunch", "બપોરનું ભોજન"],
+  ["Snack", "નાસ્તો"],
+  ["Dinner", "રાતનું ભોજન"],
+  ["What did you eat?", "તમે શું ખાધું?"],
+  ["Meal", "ભોજનનો સમય"],
+  ["Please write the food.", "ખોરાકનું નામ લખો."],
+  ["Walking", "ચાલવું"],
+  ["Cardio", "કાર્ડિયો"],
+  ["Walk at a comfortable pace in suitable footwear on a safe route.", "યોગ્ય બૂટ પહેરી, સલામત રસ્તે આરામથી ચાલો."],
+  ["Stretching", "સ્ટ્રેચિંગ"],
+  ["Flexibility", "લવચીકતા"],
+  ["Move slowly and gently. Never continue through pain.", "ધીમે અને હળવેથી કરો. દુખે તો અટકી જાઓ."],
+  ["Cycling", "સાયકલ ચલાવવી"],
+  ["Wear a helmet, choose a safe route and start easy.", "હેલ્મેટ પહેરો, સલામત રસ્તો લો અને ધીમે શરૂ કરો."],
+  ["Yoga", "યોગ"],
+  ["Mobility", "હલનચલન"],
+  ["Choose beginner-friendly poses and do not force any position.", "સરળ આસન પસંદ કરો અને જબરદસ્તી ન કરો."],
+  ["Bodyweight Squat", "સ્ક્વૉટ"],
+  ["Strength", "તાકાત"],
+  ["Keep your back straight and move with control.", "પીઠ સીધી રાખો અને કાબૂ સાથે કરો."],
+  ["Sports Practice", "રમતનો અભ્યાસ"],
+  ["Sports", "રમત"],
+  ["Warm up, use suitable equipment and take breaks.", "વૉર્મ-અપ કરો, યોગ્ય સાધન વાપરો અને વચ્ચે આરામ લો."],
+  ["View Guide", "રીત જુઓ"],
+  ["Vegetarian", "શાકાહારી"],
+  ["dal, beans, curd, milk, paneer, soy, chana, nuts", "દાળ, કઠોળ, દહીં, દૂધ, પનીર, સોયા, ચણા, સૂકો મેવો"],
+  ["Non-vegetarian", "માંસાહારી"],
+  ["eggs, fish, chicken", "ઈંડાં, માછલી, ચિકન"],
+  ["General Fitness", "સામાન્ય ફિટનેસ"],
+  ["Stamina", "સ્ટેમિના"],
+  ["Sports Fitness", "રમતગમત ફિટનેસ"],
+  ["Beginner", "શરૂઆત કરનાર"],
+  ["Moderate", "મધ્યમ"],
+  ["Active", "વધુ"],
+  ["Intermediate", "મધ્યમ"],
+  ["Experienced", "અનુભવી"],
+  ["Home", "ઘર"],
+  ["Gym", "જિમ"],
+  ["Outdoor", "બહાર"],
+  ["Non-Vegetarian", "માંસાહારી"],
+  ["Vegan", "વીગન"],
+  ["Eggetarian", "ઈંડાં ખાનાર"],
+  ["Fitness Member", "ફિટનેસ સભ્ય"],
+  ["Fitness goal", "ફિટનેસ લક્ષ્ય"],
+  ["Food", "ખોરાક"],
+  ["Your weight is already low or near the lower limit, so weight loss is not planned.", "તમારું વજન પહેલેથી ઓછું કે નીચલી હદ પાસે છે, તેથી વજન ઘટાડવાનો પ્લાન બનાવ્યો નથી."],
+  ["Your BMI is high, so weight gain is not planned.", "તમારો BMI વધુ છે, તેથી વજન વધારવાનો પ્લાન બનાવ્યો નથી."],
+  ["Underweight", "ઓછું વજન"],
+  ["Healthy range", "યોગ્ય વજન"],
+  ["Overweight", "થોડું વધારે વજન"],
+  ["Obesity range", "સ્થૂળતાની સીમા"],
+  ["Roti", "રોટલી"],
+  ["Cooked rice", "રાંધેલા ભાત"],
+  ["Dal", "દાળ"],
+  ["Rajma / chole", "રાજમા / છોલે"],
+  ["Vegetable sabzi", "શાક"],
+  ["Salad", "સલાડ"],
+  ["Curd", "દહીં"],
+  ["Milk", "દૂધ"],
+  ["Soy milk", "સોયા દૂધ"],
+  ["Paneer", "પનીર"],
+  ["Tofu", "ટોફુ"],
+  ["Soya chunks (dry)", "સોયા ચંક્સ (સૂકા)"],
+  ["Vegetable poha", "વેજ પૌંઆ"],
+  ["Oats (dry)", "ઓટ્સ (સૂકા)"],
+  ["Idli", "ઈડલી"],
+  ["Sambar", "સાંભાર"],
+  ["Besan chilla", "ચણાના લોટનો પૂડલો"],
+  ["Sprouts", "ફણગાવેલા કઠોળ"],
+  ["Roasted chana", "શેકેલા ચણા"],
+  ["Fruit", "ફળ"],
+  ["Boiled egg", "બાફેલું ઈંડું"],
+  ["Cooked chicken", "રાંધેલું ચિકન"],
+  ["Cooked fish", "રાંધેલી માછલી"],
+  ["pc", "નંગ"],
+  ["bowl", "વાટકી"],
+  ["plate", "પ્લેટ"],
+  ["glass", "ગ્લાસ"],
+  ["×50 g", "×50 g"],
+  ["×100 g", "×100 g"],
+  ["×30 g", "×30 g"],
+  ["×40 g", "×40 g"],
+  ["×20 g", "×20 g"],
+  ["Extra protein (add to any meal)", "વધારાનું પ્રોટીન (કોઈ પણ ભોજન સાથે)"],
+  ["Day", "દિવસ"],
+  ["protein", "પ્રોટીન"],
+  ["Protein is below target because of the foods you avoid. Ask a dietitian about options.", "તમે કાઢેલી વસ્તુઓને કારણે પ્રોટીન લક્ષ્યથી ઓછું છે. ડાયટિશિયન પાસે વિકલ્પ પૂછો."],
+  ["Food values are approximate. 1 bowl ≈ 150 ml. Skip anything you are allergic to.", "ખોરાકના આંકડા અંદાજિત છે. 1 વાટકી ≈ 150 ml. જેની એલર્જી હોય તે ન ખાવું."],
+  ["Squats", "સ્ક્વૉટ"],
+  ["Wall push-ups", "દીવાલ પુશ-અપ"],
+  ["Glute bridge", "ગ્લૂટ બ્રિજ"],
+  ["Plank", "પ્લૅન્ક"],
+  ["Leg press", "લેગ પ્રેસ"],
+  ["Chest press", "ચેસ્ટ પ્રેસ"],
+  ["Lat pulldown", "લેટ પુલડાઉન"],
+  ["Step-ups", "સ્ટેપ-અપ"],
+  ["Incline push-ups", "ઇન્ક્લાઇન પુશ-અપ"],
+  ["Lunges", "લંજ"],
+  ["sets × 10 (plank 20 sec)", "સેટ × 10 (પ્લૅન્ક 20 સેકન્ડ)"],
+  ["Brisk walk or cycling", "ઝડપથી ચાલવું કે સાયકલ"],
+  ["Yoga and stretching", "યોગ અને સ્ટ્રેચિંગ"],
+  ["Your favourite sport", "તમારી મનગમતી રમત"],
+  ["Session", "સત્ર"],
+  ["Warm up 5 minutes first. Keep at least one rest day. Stop if you feel pain or dizziness.", "પહેલા 5 મિનિટ વૉર્મ-અપ કરો. ઓછામાં ઓછો એક દિવસ આરામ રાખો. દુખાવો કે ચક્કર લાગે તો અટકો."],
+  ["Your Fitness Plan", "તમારો ફિટનેસ પ્લાન"],
+  ["days", "દિવસ"],
+  ["Lose weight slowly", "ધીમે ધીમે વજન ઘટાડવું"],
+  ["Gain weight slowly", "ધીમે ધીમે વજન વધારવું"],
+  ["About", "લગભગ"],
+  ["roughly", "આશરે"],
+  ["weeks", "અઠવાડિયા"],
+  ["Healthy weight for your height", "તમારી ઊંચાઈ માટે યોગ્ય વજન"],
+  ["Your goal", "તમારું લક્ષ્ય"],
+  ["Set this as my water goal", "આને મારું પાણી લક્ષ્ય બનાવો"],
+  ["Muscular, pregnant or breastfeeding people need individual advice.", "ગર્ભવતી, સ્તનપાન કરાવતી કે ખૂબ સ્નાયુબદ્ધ વ્યક્તિએ અલગ સલાહ લેવી."],
+  ["Because you mentioned a health concern, no calorie or weight targets are shown. Please ask a doctor or dietitian.", "તમે આરોગ્ય સમસ્યા જણાવી છે, તેથી કેલરી કે વજનનું લક્ષ્ય બતાવ્યું નથી. ડૉક્ટર કે ડાયટિશિયનની સલાહ લો."],
+  ["Food preference", "ખોરાકની પસંદ"],
+  ["Please enter a valid age.", "સાચી ઉંમર લખો."],
+  ["Please enter height in cm (50–250).", "ઊંચાઈ cm માં લખો (50–250)."],
+  ["Please enter weight in kg (10–300).", "વજન kg માં લખો (10–300)."],
+  ["Please complete the required fields.", "જરૂરી માહિતી ભરો."],
+  ["Last 7 days", "છેલ્લા 7 દિવસ"],
+  ["food records", "ભોજન રેકોર્ડ"],
+  ["Invalid backup file.", "બેકઅપ ફાઇલ સાચી નથી."]
+]);
+
+let currentLanguage = readStore(STORAGE.language, "en");
+if (!["en", "hi", "gu"].includes(currentLanguage)) currentLanguage = "en";
+
+const L = (en, hi) => (currentLanguage === "hi" ? hi : currentLanguage === "gu" ? GU_TEXT[en] || en : en);
+const t = key => LANG[currentLanguage][key] || LANG.en[key] || key;
+
+function applyLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const value = LANG[currentLanguage][el.dataset.i18n];
+    if (value) el.textContent = value;
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = L(el.dataset.en, el.dataset.hi);
+  });
+  const low = document.querySelector('#fpActivity option[value="Beginner"]');
+  if (low) low.textContent = L("Low Activity", "कम गतिविधि");
+  renderAll();
+}
+
+function renderAll() {
+  renderWater();
+  renderSleep();
+  renderActivity();
+  renderFoodJournal();
+  renderExercises();
+  renderProfileDetails();
+  renderDates();
+  if (typeof renderWorkout === "function") renderWorkout();
+  renderSleepPage();
+  renderProgressPage();
+  renderAuth();
+  const plan = readStore(STORAGE.plan, null);
+  if (plan && typeof plan === "object") renderFitnessPlan(plan);
+}
+
+/* ================= TOAST & DIALOG ================= */
+
+function showToast(message) {
+  const toast = $("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+/* In-page popup (replaces alert / prompt). */
+function openDialog(title, bodyHTML, onSave) {
+  $("appDialog")?.remove();
+  const box = document.createElement("div");
+  box.id = "appDialog";
+  box.className = "dialog-back";
+  box.innerHTML = `
+    <form class="dialog-box" role="dialog" aria-modal="true" novalidate>
+      <h3>${escapeHTML(title)}</h3>
+      ${bodyHTML}
+      <div class="dialog-actions">
+        <button type="button" data-close>${t("close")}</button>
+        ${onSave ? `<button type="submit">${L("Save", "सेव करें")}</button>` : ""}
+      </div>
+    </form>`;
+  document.body.appendChild(box);
+  box.querySelector("[data-close]").addEventListener("click", () => box.remove());
+  box.querySelector("form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (onSave && onSave(new FormData(event.target)) !== false) box.remove();
+  });
+  box.querySelector("input, select, [data-close]")?.focus();
+}
+
+/* ================= NAVIGATION ================= */
+
+function showPage(pageId) {
+  ["homePage", "hydrationHub", "fitnessProfilePage", "workoutPage", "sleepPage", "progressPage"].forEach(id => {
+    $(id).hidden = id !== pageId;
+  });
+  window.scrollTo(0, 0);
+}
+
+const scrollToId = id => $(id)?.scrollIntoView({ behavior: "smooth" });
+
+$("openHydrationHub").addEventListener("click", () => showPage("hydrationHub"));
+["openFitnessProfile", "openFitnessProfileDashboard", "editProfile"].forEach(id => {
+  $(id).addEventListener("click", () => showPage("fitnessProfilePage"));
+});
+["closeHydrationHub", "closeFitnessProfile"].forEach(id => {
+  $(id).addEventListener("click", () => showPage("homePage"));
+});
+$("profileBtn").addEventListener("click", () => scrollToId("profileSection"));
+
+document.querySelectorAll(".bottom-nav a").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    if (link.getAttribute("href") === "#exerciseSection") return openWorkout();
+    if (link.getAttribute("href") === "#progressSection") return openProgress();
+    showPage("homePage");
+    const id = link.getAttribute("href").slice(1);
+    if (id !== "top") setTimeout(() => scrollToId(id), 50);
+  });
+});
+
+/* ================= DATES ================= */
+
+const locale = () => ({ hi: "hi-IN", gu: "gu-IN" }[currentLanguage] || "en-IN");
+const longDate = d => d.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const shortDate = key => new Date(key + "T12:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" });
+const renderDates = () => document.querySelectorAll(".today-date").forEach(el => { el.textContent = "📅 " + longDate(new Date()); });
+
+/* Refresh everything when a new day starts, even if the app stays open. */
+let shownDay = today();
+function checkNewDay() {
+  if (today() === shownDay) return;
+  shownDay = today();
+  renderAll();
+}
+setInterval(checkNewDay, 30000);
+document.addEventListener("visibilitychange", checkNewDay);
+window.addEventListener("focus", checkNewDay);
+
+/* ================= WATER ================= */
+
+function readList(key) {
+  const list = readStore(key, []);
+  return Array.isArray(list) ? list.filter(x => x && typeof x === "object") : [];
+}
+
+const dayKey = back => {
+  const d = new Date();
+  d.setDate(d.getDate() - back);
+  return d.toLocaleDateString("en-CA");
+};
+
+const sumOn = (list, date, field) =>
+  list.filter(x => x.date === date).reduce((s, x) => s + safeNumber(x[field]), 0);
+
+let waterEntries = readList(STORAGE.water);
+let waterGoal = safeNumber(readStore(STORAGE.waterGoal, 2000), 2000) || 2000;
+let waterPeriod = 7;
+
+function addWater(value) {
+  const amount = safeNumber(value);
+  if (amount <= 0 || amount > 5000) {
+    showToast(L("Enter a valid amount (1–5000 ml).", "सही मात्रा लिखें (1–5000 ml)।"));
+    return;
+  }
+  waterEntries.push({ id: makeId(), date: today(), amount, time: new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) });
+  saveStore(STORAGE.water, waterEntries);
+  renderWater();
+}
+
+function setWaterGoal(value) {
+  waterGoal = value;
+  saveStore(STORAGE.waterGoal, waterGoal);
+  renderWater();
+  showToast(L("Water goal saved!", "पानी का लक्ष्य सेव हो गया!"));
+}
+
+function renderWater() {
+  const entries = waterEntries.filter(x => x.date === today());
+  const consumed = sumOn(waterEntries, today(), "amount");
+  const percent = Math.min(100, Math.round((consumed / waterGoal) * 100));
+
+  $("wtPercent").textContent = percent + "%";
+  $("wtConsumed").textContent = consumed + " ml";
+  $("wtRemaining").textContent = Math.max(0, waterGoal - consumed) + " ml";
+  $("wtGoalDisplay").textContent = waterGoal + " ml";
+  $("wtRing").style.background = `conic-gradient(#42c8f5 ${percent}%, #25344b ${percent}%)`;
+  $("wtMessage").textContent = consumed >= waterGoal
+    ? L("Daily goal reached! 💧", "आज का लक्ष्य पूरा हुआ! 💧")
+    : L("Keep your water record updated. 💧", "पानी का रिकॉर्ड जोड़ते रहें। 💧");
+
+  $("wtHistory").innerHTML = entries.length
+    ? entries.slice().reverse().map(x => `
+      <div class="water-history-item">
+        <span>💧 ${safeNumber(x.amount)} ml</span>
+        <small>${shortDate(x.date)} · ${escapeHTML(x.time)}</small>
+      </div>`).join("")
+    : `<p>${t("noRecords")}</p>`;
+
+  const days = [];
+  for (let i = waterPeriod - 1; i >= 0; i--) {
+    const key = dayKey(i);
+    days.push({ key, total: sumOn(waterEntries, key, "amount") });
+  }
+  $("wtAverage").textContent =
+    Math.round(days.reduce((s, x) => s + x.total, 0) / days.length) + " ml";
+  $("wtGoalDays").textContent = `${days.filter(x => x.total >= waterGoal).length} / ${waterPeriod}`;
+  $("wtChart").innerHTML = days.map(x => `
+    <div class="water-chart-day">
+      <div class="water-chart-track">
+        <div class="water-chart-bar ${x.total >= waterGoal ? "goal-met" : ""}"
+          style="height:${Math.min(100, (x.total / waterGoal) * 100)}%" title="${x.total} ml"></div>
+      </div>
+      <small>${shortDate(x.key)}</small>
+    </div>`).join("");
+}
+
+document.querySelectorAll(".wt-add").forEach(b => b.addEventListener("click", () => addWater(b.dataset.ml)));
+$("wtCustomAdd").addEventListener("click", () => {
+  addWater($("wtCustomInput").value);
+  $("wtCustomInput").value = "";
+});
+$("wtSaveGoal").addEventListener("click", () => {
+  const value = safeNumber($("wtGoalInput").value);
+  if (value < 250 || value > 10000) {
+    showToast(L("Choose a goal between 250 and 10000 ml.", "250 से 10000 ml के बीच लक्ष्य रखें।"));
+    return;
+  }
+  setWaterGoal(value);
+});
+$("wtUndo").addEventListener("click", () => {
+  const index = waterEntries.map(x => x.date).lastIndexOf(today());
+  if (index < 0) return showToast(L("No entry to undo.", "हटाने के लिए कोई एंट्री नहीं है।"));
+  waterEntries.splice(index, 1);
+  saveStore(STORAGE.water, waterEntries);
+  renderWater();
+});
+document.querySelectorAll(".wt-period").forEach(button => {
+  button.addEventListener("click", () => {
+    waterPeriod = safeNumber(button.dataset.period, 7);
+    document.querySelectorAll(".wt-period").forEach(x => x.classList.toggle("active", x === button));
+    renderWater();
+  });
+});
+
+/* ================= SLEEP & ACTIVITY ================= */
+
+let sleepEntries = readList(STORAGE.sleep);
+let activityEntries = readList(STORAGE.activity);
+
+function renderSleep() {
+  $("sleepCount").textContent = sumOn(sleepEntries, today(), "hours").toFixed(1) + L(" hrs", " घंटे");
+}
+
+function renderActivity() {
+  $("activityCount").textContent = sumOn(activityEntries, today(), "minutes") + L(" min", " मिनट");
+}
+
+$("addSleep").addEventListener("click", () => openSleep());
+
+$("addActivity").addEventListener("click", () => {
+  openDialog(t("addActivity"), `
+    <label>${t("minutes")}<input name="minutes" type="number" min="1" max="1440"></label>
+    <label>${L("Activity type", "गतिविधि का प्रकार")}
+      <input name="type" type="text" maxlength="40" placeholder="${L("Walking, cycling…", "पैदल, साइकिल…")}"></label>`,
+    data => {
+      const minutes = safeNumber(data.get("minutes"), -1);
+      if (minutes <= 0 || minutes > 1440) {
+        showToast(L("Enter a valid duration.", "सही समय लिखें।"));
+        return false;
+      }
+      activityEntries.push({ id: makeId(), date: today(), minutes, type: data.get("type").trim() });
+      saveStore(STORAGE.activity, activityEntries);
+      renderActivity();
+      showToast(t("activitySaved"));
+    });
+});
+
+/* ================= FOOD JOURNAL ================= */
+
+let foodEntries = readList(STORAGE.food);
+const MEALS = {
+  Breakfast: ["Breakfast", "नाश्ता"], Lunch: ["Lunch", "दोपहर का भोजन"],
+  Snack: ["Snack", "स्नैक"], Dinner: ["Dinner", "रात का भोजन"]
+};
+const mealName = key => (MEALS[key] ? L(...MEALS[key]) : key);
+
+function renderFoodJournal() {
+  const entries = foodEntries.filter(x => x.date === today());
+  $("foodEntries").innerHTML = entries.length
+    ? entries.map(x => `
+      <p class="food-entry">
+        <strong>${escapeHTML(mealName(x.meal))}:</strong> <span>${escapeHTML(x.food)}</span>
+        <button type="button" data-delete-food="${escapeHTML(x.id)}">${t("delete")}</button>
+      </p>`).join("")
+    : `<p>${t("noRecords")}</p>`;
+}
+
+$("foodBtn").addEventListener("click", () => {
+  openDialog(t("foodJournal"), `
+    <label>${L("What did you eat?", "आपने क्या खाया?")}<input name="food" type="text" maxlength="100"></label>
+    <label>${L("Meal", "भोजन का समय")}<select name="meal">
+      ${Object.keys(MEALS).map(k => `<option value="${k}">${mealName(k)}</option>`).join("")}
+    </select></label>`,
+    data => {
+      const food = data.get("food").trim();
+      if (!food) {
+        showToast(L("Please write the food.", "भोजन का नाम लिखें।"));
+        return false;
+      }
+      foodEntries.push({ id: makeId(), date: today(), food, meal: data.get("meal") });
+      saveStore(STORAGE.food, foodEntries);
+      renderFoodJournal();
+      showToast(t("foodSaved"));
+    });
+});
+
+$("foodEntries").addEventListener("click", event => {
+  const button = event.target.closest("[data-delete-food]");
+  if (!button) return;
+  foodEntries = foodEntries.filter(x => String(x.id) !== button.dataset.deleteFood);
+  saveStore(STORAGE.food, foodEntries);
+  renderFoodJournal();
+});
+
+/* ================= EXERCISE LIBRARY & PROTEIN GUIDE ================= */
+
+const img = id => `https://images.unsplash.com/photo-${id}?w=600`;
+const exercises = [
+  { name: ["Walking", "पैदल चलना"], type: ["Cardio", "कार्डियो"], image: img("1538805060514-97d9cc17730c"),
+    guide: ["Walk at a comfortable pace in suitable footwear on a safe route.", "आरामदायक गति से, सही जूते पहनकर सुरक्षित रास्ते पर चलें।"] },
+  { name: ["Stretching", "स्ट्रेचिंग"], type: ["Flexibility", "लचीलापन"], image: img("1506126613408-eca07ce68773"),
+    guide: ["Move slowly and gently. Never continue through pain.", "धीरे-धीरे करें। दर्द हो तो रुक जाएँ।"] },
+  { name: ["Cycling", "साइकिल चलाना"], type: ["Cardio", "कार्डियो"], image: img("1517836357463-d25dfeac3438"),
+    guide: ["Wear a helmet, choose a safe route and start easy.", "हेलमेट पहनें, सुरक्षित रास्ता चुनें और धीरे शुरू करें।"] },
+  { name: ["Yoga", "योग"], type: ["Mobility", "मोबिलिटी"], image: img("1544367567-0f2fcb009e0b"),
+    guide: ["Choose beginner-friendly poses and do not force any position.", "आसान आसन चुनें और ज़बरदस्ती न करें।"] },
+  { name: ["Bodyweight Squat", "स्क्वाट"], type: ["Strength", "ताकत"], image: img("1434596922112-19c563067271"),
+    guide: ["Keep your back straight and move with control.", "पीठ सीधी रखें और नियंत्रण से करें।"] },
+  { name: ["Sports Practice", "खेल अभ्यास"], type: ["Sports", "खेल"], image: img("1461896836934-ffe607ba8211"),
+    guide: ["Warm up, use suitable equipment and take breaks.", "वार्म-अप करें, सही सामान लें और बीच में आराम करें।"] }
+];
+
+function renderExercises() {
+  $("exerciseList").innerHTML = exercises.map((x, i) => `
+    <article class="exercise-card">
+      <img src="${x.image}" alt="${escapeHTML(L(...x.name))}" loading="lazy" onerror="this.style.display='none'">
+      <h3>${L(...x.name)}</h3>
+      <p>${L(...x.type)}</p>
+      <button type="button" data-exercise="${i}">${L("View Guide", "तरीका देखें")}</button>
+    </article>`).join("");
+}
+
+$("exerciseList").addEventListener("click", event => {
+  const button = event.target.closest("[data-exercise]");
+  if (!button) return;
+  const x = exercises[safeNumber(button.dataset.exercise)];
+  openDialog(L(...x.name), `<p>${L(...x.guide)}</p>`);
+});
+
+$("proteinBtn").addEventListener("click", () => {
+  openDialog(t("proteinFoods"), `
+    <p><b>${L("Vegetarian", "शाकाहारी")}:</b> ${L("dal, beans, curd, milk, paneer, soy, chana, nuts", "दाल, बीन्स, दही, दूध, पनीर, सोया, चना, मेवे")}</p>
+    <p><b>${L("Non-vegetarian", "मांसाहारी")}:</b> ${L("eggs, fish, chicken", "अंडा, मछली, चिकन")}</p>`);
+});
+
+/* ================= PROFILE ================= */
+
+let savedProfile = readStore(STORAGE.profile, null);
+
+const getSelectedGoal = () =>
+  document.querySelector('input[name="fpGoalChoice"]:checked')?.value || "General Fitness";
+
+const FIELDS = {
+  fpName: "name", fpAge: "age", fpGender: "gender", fpHeight: "height", fpWeight: "weight",
+  fpActivity: "activity", fpExperience: "experience", fpLocation: "location", fpDays: "days",
+  fpDuration: "duration", fpFood: "food", fpHealth: "health", fpHealthDetails: "healthDetails",
+  fpWeightGoal: "weightGoal"
+};
+
+function collectProfile() {
+  const profile = {};
+  Object.entries(FIELDS).forEach(([id, key]) => { profile[key] = $(id).value.trim(); });
+  ["age", "height", "weight", "days", "duration"].forEach(k => { profile[k] = safeNumber(profile[k]); });
+  profile.goal = getSelectedGoal();
+  profile.avoid = [...document.querySelectorAll('input[name="fpAvoid"]:checked')].map(x => x.value);
+  return profile;
+}
+
+function fillProfileForm(profile) {
+  Object.entries(FIELDS).forEach(([id, key]) => {
+    if (profile[key] !== undefined) $(id).value = profile[key];
+  });
+  document.querySelectorAll('input[name="fpGoalChoice"]').forEach(r => { r.checked = r.value === profile.goal; });
+  document.querySelectorAll('input[name="fpAvoid"]').forEach(c => { c.checked = (profile.avoid || []).includes(c.value); });
+}
+
+const NAMES = Object.fromEntries([
+  ["General Fitness", "सामान्य फिटनेस"],
+  ["Strength", "ताकत"],
+  ["Stamina", "स्टैमिना"],
+  ["Flexibility", "लचीलापन"],
+  ["Sports Fitness", "खेल फिटनेस"],
+  ["Beginner", "शुरुआती"],
+  ["Moderate", "मध्यम"],
+  ["Active", "अधिक"],
+  ["Intermediate", "मध्यम"],
+  ["Experienced", "अनुभवी"],
+  ["Home", "घर"],
+  ["Gym", "जिम"],
+  ["Outdoor", "बाहर"],
+  ["Vegetarian", "शाकाहारी"],
+  ["Non-Vegetarian", "मांसाहारी"],
+  ["Vegan", "वीगन"],
+  ["Eggetarian", "अंडा खाने वाले"]
+]);
+const show = value => escapeHTML(value ? L(value, NAMES[value] || value) : "—");
+
+function renderProfileDetails() {
+  const box = $("profileDetails");
+  if (!savedProfile) {
+    box.textContent = t("profilePrompt");
+    return;
+  }
+  box.innerHTML = `
+    <h3>${escapeHTML(savedProfile.name || L("Fitness Member", "फिटनेस सदस्य"))}</h3>
+    <p>${t("age")}: ${safeNumber(savedProfile.age) || "—"}</p>
+    <p>${L("Fitness goal", "फिटनेस लक्ष्य")}: ${show(savedProfile.goal)}</p>
+    <p>${L("Food", "भोजन")}: ${show(savedProfile.food)}</p>`;
+}
+
+/* ================= SMART CALCULATIONS (adults) =================
+   BMI cut-offs for Indian/Asian adults, Mifflin-St Jeor energy estimate. */
+
+function calculate(p) {
+  const m = p.height / 100;
+  const bmi = p.weight / (m * m);
+  const low = 18.5 * m * m;
+  const high = 22.9 * m * m;
+
+  let mode = p.weightGoal && p.weightGoal !== "auto"
+    ? p.weightGoal
+    : bmi < 18.5 ? "gain" : bmi >= 23 ? "lose" : "maintain";
+  let warning = "";
+  if (mode === "lose" && bmi < 20) {
+    mode = bmi < 18.5 ? "gain" : "maintain";
+    warning = L("Your weight is already low or near the lower limit, so weight loss is not planned.",
+      "आपका वजन पहले से कम या निचली सीमा के पास है, इसलिए वजन घटाने का प्लान नहीं बनाया गया।");
+  } else if (mode === "gain" && bmi >= 25) {
+    mode = "maintain";
+    warning = L("Your BMI is high, so weight gain is not planned.", "आपका BMI अधिक है, इसलिए वजन बढ़ाने का प्लान नहीं बनाया गया।");
+  }
+
+  const sex = p.gender === "Male" ? 5 : p.gender === "Female" ? -161 : -78;
+  const bmr = 10 * p.weight + 6.25 * p.height - 5 * p.age + sex;
+  const factor = ({ Beginner: 1.2, Moderate: 1.375, Active: 1.55 }[p.activity] || 1.2) +
+    Math.max(0, p.days - 3) * 0.02;
+  const tdee = bmr * factor;
+  const floor = p.gender === "Male" ? 1500 : 1200;
+
+  let calories = tdee;
+  if (mode === "lose") calories = Math.min(tdee, Math.max(tdee - 400, bmr, floor));
+  if (mode === "gain") calories = tdee + 300;
+  calories = Math.round(calories / 10) * 10;
+
+  const refWeight = bmi >= 25 ? high : p.weight;
+  let perKg = 0.83;
+  if (mode !== "maintain" || p.goal === "Strength") perKg = 1.2;
+  if (p.goal === "Strength" && p.experience === "Experienced") perKg = 1.4;
+  const protein = Math.round(refWeight * perKg);
+  const water = Math.min(3500, Math.max(1500, Math.round((refWeight * 35) / 250) * 250));
+
+  const category = bmi < 18.5 ? L("Underweight", "कम वजन")
+    : bmi < 23 ? L("Healthy range", "सही सीमा")
+    : bmi < 25 ? L("Overweight", "थोड़ा अधिक वजन")
+    : L("Obesity range", "मोटापे की सीमा");
+
+  const change = mode === "lose" ? Math.max(0, p.weight - high) : mode === "gain" ? Math.max(0, low - p.weight) : 0;
+  const rate = mode === "lose" ? Math.min(0.5, ((tdee - calories) * 7) / 7700) : 0.25;
+  const weeks = change > 0.5 && rate > 0.1 ? Math.ceil(change / rate) : 0;
+
+  return { bmi: bmi.toFixed(1), category, low: low.toFixed(1), high: high.toFixed(1),
+    mode, warning, calories, protein, water, weeks, change: change.toFixed(1) };
+}
+
+/* ================= SMART DIET PLAN ================= */
+
+/* [English, Hindi, unit EN, unit HI, kcal per unit, protein per unit, step, allergens] */
+const FOOD = {
+  roti: ["Roti", "रोटी", "pc", "नग", 100, 3, 1, ["wheat"]],
+  rice: ["Cooked rice", "पके चावल", "bowl", "कटोरी", 190, 4, 0.5, []],
+  dal: ["Dal", "दाल", "bowl", "कटोरी", 150, 9, 0.5, []],
+  rajma: ["Rajma / chole", "राजमा / छोले", "bowl", "कटोरी", 180, 10, 0.5, []],
+  sabzi: ["Vegetable sabzi", "सब्ज़ी", "bowl", "कटोरी", 100, 2, 0.5, []],
+  salad: ["Salad", "सलाद", "plate", "प्लेट", 30, 1, 1, []],
+  curd: ["Curd", "दही", "bowl", "कटोरी", 100, 5, 0.5, ["dairy"]],
+  milk: ["Milk", "दूध", "glass", "गिलास", 150, 8, 0.5, ["dairy"]],
+  soymilk: ["Soy milk", "सोया दूध", "glass", "गिलास", 100, 7, 0.5, ["soy"]],
+  paneer: ["Paneer", "पनीर", "×50 g", "×50 g", 135, 9, 1, ["dairy"]],
+  tofu: ["Tofu", "टोफू", "×100 g", "×100 g", 120, 12, 0.5, ["soy"]],
+  soya: ["Soya chunks (dry)", "सोया चंक्स (सूखे)", "×30 g", "×30 g", 100, 15, 0.5, ["soy"]],
+  poha: ["Vegetable poha", "सब्ज़ी पोहा", "bowl", "कटोरी", 200, 4, 0.5, []],
+  oats: ["Oats (dry)", "ओट्स (सूखे)", "×40 g", "×40 g", 150, 5, 0.5, ["wheat"]],
+  idli: ["Idli", "इडली", "pc", "नग", 60, 2, 1, []],
+  sambar: ["Sambar", "सांभर", "bowl", "कटोरी", 100, 5, 0.5, []],
+  chilla: ["Besan chilla", "बेसन चीला", "pc", "नग", 130, 6, 1, []],
+  sprouts: ["Sprouts", "अंकुरित अनाज", "bowl", "कटोरी", 100, 7, 0.5, []],
+  chana: ["Roasted chana", "भुना चना", "×30 g", "×30 g", 110, 6, 0.5, []],
+  peanut: ["Peanuts", "मूंगफली", "×20 g", "×20 g", 115, 5, 0.5, ["peanut"]],
+  fruit: ["Fruit", "फल", "pc", "नग", 90, 1, 1, []],
+  egg: ["Boiled egg", "उबला अंडा", "pc", "नग", 75, 6, 1, []],
+  chicken: ["Cooked chicken", "पका चिकन", "×100 g", "×100 g", 165, 30, 0.5, []],
+  fish: ["Cooked fish", "पकी मछली", "×100 g", "×100 g", 150, 22, 0.5, []]
+};
+
+/* Each option: [diet level, {food: base quantity}]. 0 vegan, 1 vegetarian, 2 egg, 3 non-veg */
+const SLOTS = [
+  { title: ["Breakfast", "नाश्ता"], share: 0.25, options: [
+    [0, { poha: 1, sprouts: 1 }], [0, { idli: 3, sambar: 1 }], [0, { chilla: 2, fruit: 1 }],
+    [1, { oats: 1, milk: 1, fruit: 1 }], [0, { oats: 1, soymilk: 1, fruit: 1 }],
+    [2, { egg: 2, roti: 1, fruit: 1 }] ] },
+  { title: ["Lunch", "दोपहर का भोजन"], share: 0.35, options: [
+    [0, { roti: 2, dal: 1, sabzi: 1, salad: 1 }], [0, { rice: 1, rajma: 1, salad: 1 }],
+    [1, { roti: 2, rajma: 1, curd: 1, sabzi: 1 }], [0, { rice: 1, dal: 1, sabzi: 1 }],
+    [3, { rice: 1, chicken: 1, salad: 1 }] ] },
+  { title: ["Snack", "स्नैक"], share: 0.12, options: [
+    [0, { fruit: 1, chana: 1 }], [0, { sprouts: 1, fruit: 1 }], [1, { curd: 1, fruit: 1 }],
+    [0, { peanut: 1, fruit: 1 }] ] },
+  { title: ["Dinner", "रात का भोजन"], share: 0.28, options: [
+    [0, { roti: 2, dal: 1, sabzi: 1 }], [1, { roti: 2, paneer: 1, sabzi: 1 }],
+    [0, { rice: 1, dal: 1, salad: 1 }], [0, { roti: 2, tofu: 1, sabzi: 1 }],
+    [2, { roti: 2, egg: 2, sabzi: 1 }], [3, { roti: 2, fish: 1, salad: 1 }] ] }
+];
+
+const LEVEL = { Vegan: 0, Vegetarian: 1, Eggetarian: 2, "Non-Vegetarian": 3 };
+
+const allowed = (food, avoid) => !FOOD[food][7].some(a => avoid.includes(a));
+
+function pickOption(slot, p, day) {
+  const level = LEVEL[p.food] ?? 1;
+  const avoid = p.avoid || [];
+  const list = slot.options.filter(([min, items]) =>
+    min <= level && Object.keys(items).every(f => allowed(f, avoid)));
+  return (list[day % list.length] || [0, { fruit: 1 }])[1];
+}
+
+const totals = items => items.reduce((s, [f, q]) =>
+  ({ kcal: s.kcal + FOOD[f][4] * q, protein: s.protein + FOOD[f][5] * q }), { kcal: 0, protein: 0 });
+
+function buildDay(p, result, day) {
+  const meals = SLOTS.map(slot => {
+    const base = Object.entries(pickOption(slot, p, day));
+    const scale = Math.min(2, Math.max(0.6, (result.calories * slot.share) / totals(base).kcal));
+    const items = base.map(([f, q]) => [f, Math.max(FOOD[f][6], Math.round((q * scale) / FOOD[f][6]) * FOOD[f][6])]);
+    return { title: slot.title, items };
+  });
+
+  /* Top up protein with the best food allowed for this person. */
+  const gap = result.protein - totals(meals.flatMap(x => x.items)).protein;
+  if (gap > 5) {
+    const level = LEVEL[p.food] ?? 1;
+    const choices = [level === 3 && "chicken", level === 2 && "egg", level >= 1 && "paneer", "soya", "sprouts"];
+    const food = choices.find(f => f && allowed(f, p.avoid || []));
+    const step = FOOD[food][6];
+    const qty = Math.min(food === "egg" ? 3 : 2, Math.max(step, Math.round(gap / FOOD[food][5] / step) * step));
+    meals.push({ title: ["Extra protein (add to any meal)", "अतिरिक्त प्रोटीन (किसी भी भोजन में)"], items: [[food, qty]] });
+  }
+  balance(meals, result.calories);
+  return meals;
+}
+
+/* Fine-tune portions until the day is close to the calorie target. */
+function balance(meals, target) {
+  const flexible = ["roti", "rice", "poha", "idli", "fruit", "chana", "sabzi", "curd", "oats", "dal", "rajma", "sambar", "sprouts"];
+  for (let i = 0; i < 60; i++) {
+    const diff = target - totals(meals.flatMap(x => x.items)).kcal;
+    if (Math.abs(diff) <= target * 0.05) return;
+    const dir = Math.sign(diff);
+    const choices = meals.flatMap(x => x.items)
+      .filter(([f, q]) => flexible.includes(f) && (dir > 0 || q > FOOD[f][6]) &&
+        FOOD[f][4] * FOOD[f][6] <= Math.abs(diff) * 1.8)
+      /* change the least-changed item first, so no single food becomes huge */
+      .sort((a, b) => dir * (a[1] / FOOD[a[0]][6] - b[1] / FOOD[b[0]][6]));
+    if (!choices.length) return;
+    choices[0][1] += dir * FOOD[choices[0][0]][6];
+  }
+}
+
+const itemText = (f, q) => `${L(FOOD[f][0], FOOD[f][1])} — ${q} ${L(FOOD[f][2], FOOD[f][3])}`;
+
+function dietHTML(p, result) {
+  return [0, 1, 2, 3, 4, 5, 6].map(day => {
+    const meals = buildDay(p, result, day);
+    const sum = totals(meals.flatMap(x => x.items));
+    return `
+      <details ${day === 0 ? "open" : ""}>
+        <summary>${L("Day", "दिन")} ${day + 1} · ≈ ${Math.round(sum.kcal)} kcal · ${Math.round(sum.protein)} g ${L("protein", "प्रोटीन")}</summary>
+        ${sum.protein < result.protein * 0.85 ? `<p>⚠️ ${L("Protein is below target because of the foods you avoid. Ask a dietitian about options.",
+          "आपने जो चीज़ें हटाई हैं, उनके कारण प्रोटीन लक्ष्य से कम है। डाइटीशियन से विकल्प पूछें।")}</p>` : ""}
+        ${meals.map(m => `<p><b>${L(...m.title)}</b></p><ul>${m.items.map(([f, q]) => `<li>${itemText(f, q)}</li>`).join("")}</ul>`).join("")}
+      </details>`;
+  }).join("") + `<p>${L("Food values are approximate. 1 bowl ≈ 150 ml. Skip anything you are allergic to.",
+    "भोजन के आँकड़े अनुमानित हैं। 1 कटोरी ≈ 150 ml। जिससे एलर्जी हो वह न खाएँ।")}</p>`;
+}
+
+/* Under 18 or health concern: food ideas only, no quantities or targets. */
+function simpleDietHTML(p) {
+  return SLOTS.map(slot => `
+    <p><b>${L(...slot.title)}</b></p>
+    <ul><li>${Object.keys(pickOption(slot, p, 0)).map(f => L(FOOD[f][0], FOOD[f][1])).join(", ")}</li></ul>`).join("");
+}
+
+/* ================= PLAN ================= */
+
+const card = (title, value, note = "") =>
+  `<div class="analytics-card"><span>${title}</span><strong>${value}</strong>${note ? `<p>${note}</p>` : ""}</div>`;
+
+function renderFitnessPlan(p) {
+  const minor = p.age < 18;
+  const concern = p.health === "Yes" || Boolean(p.healthDetails);
+  const full = !minor && !concern;
+
+  $("fpResult").hidden = false;
+  $("fpPlanDashboard").hidden = false;
+  $("fpResult").innerHTML = `
+    <h3>👋 ${escapeHTML(p.name || L("Your Fitness Plan", "आपका फिटनेस प्लान"))}</h3>
+    <p>${show(p.goal)} · ${safeNumber(p.duration)} ${L("days", "दिन")}</p>`;
+
+  let summary, diet;
+  if (full) {
+    const r = calculate(p);
+    const goalText = { lose: L("Lose weight slowly", "धीरे-धीरे वजन घटाना"),
+      gain: L("Gain weight slowly", "धीरे-धीरे वजन बढ़ाना"), maintain: L("Maintain weight", "वजन बनाए रखना") }[r.mode];
+    const timeline = r.weeks
+      ? `${L("About", "लगभग")} ${r.change} kg, ${L("roughly", "करीब")} ${r.weeks} ${L("weeks", "हफ़्ते")}` : "";
+    /* BMI scale runs from 15 to 35 */
+    const pin = Math.min(98, Math.max(2, ((r.bmi - 15) / 20) * 100));
+    const tone = r.bmi < 18.5 ? "#36baff" : r.bmi < 23 ? "#55d6a0" : r.bmi < 25 ? "#f2b84b" : "#ff7777";
+    const tile = (icon, color, title, value) =>
+      `<div class="tile" style="--c:${color}"><i>${icon}</i><span>${title}</span><strong>${value}</strong></div>`;
+    summary = `
+      <p class="today-date">📅 ${longDate(new Date())}</p>
+      <div class="bmi-box" style="--c:${tone}">
+        <span>${t("bmi")}</span>
+        <strong>${r.bmi}</strong>
+        <em>${r.category}</em>
+        <div class="bmi-bar"><b style="left:${pin}%"></b></div>
+        <div class="bmi-marks"><small style="left:17.5%">18.5</small><small style="left:40%">23</small><small style="left:50%">25</small></div>
+      </div>
+      <div class="goal-box">
+        <i>🎯</i>
+        <div><span>${L("Your goal", "आपका लक्ष्य")}</span><strong>${goalText}</strong><small>${timeline}</small></div>
+      </div>
+      <div class="tiles">
+        ${tile("⚖️", "#d7b46a", L("Healthy weight for your height", "आपकी लंबाई के लिए सही वजन"), `${r.low}–${r.high} kg`)}
+        ${tile("🔥", "#ff9b5e", t("calories"), `${r.calories} kcal`)}
+        ${tile("💪", "#b99cff", t("protein"), `${r.protein} g`)}
+        ${tile("💧", "#36baff", t("waterNeed"), `${r.water} ml`)}
+      </div>
+      ${r.warning ? `<p>⚠️ ${r.warning}</p>` : ""}
+      <button id="useWaterGoal" type="button">${L("Set this as my water goal", "इसे मेरा पानी लक्ष्य बनाएँ")}</button>
+      <p>${t("adultNotice")} ${L("Muscular, pregnant or breastfeeding people need individual advice.",
+        "गर्भवती, स्तनपान कराने वाली या बहुत मांसल शरीर वालों को व्यक्तिगत सलाह लेनी चाहिए।")}</p>`;
+    diet = dietHTML(p, r);
+    $("fpPlanSummary").innerHTML = summary;
+    $("useWaterGoal").addEventListener("click", () => setWaterGoal(r.water));
+  } else {
+    $("fpPlanSummary").innerHTML = `<p>⚠️ ${minor
+      ? t("minorNotice")
+      : L("Because you mentioned a health concern, no calorie or weight targets are shown. Please ask a doctor or dietitian.",
+        "आपने स्वास्थ्य समस्या बताई है, इसलिए कैलोरी या वजन का लक्ष्य नहीं दिखाया गया है। डॉक्टर या डाइटीशियन से सलाह लें।")}</p>`;
+    diet = simpleDietHTML(p);
+  }
+
+  $("fpNutritionContent").innerHTML = `<p>${L("Food preference", "भोजन की पसंद")}: ${show(p.food)}</p>${diet}`;
+  $("fpWorkoutContent").innerHTML = `<p>${show(p.location)} · ${show(p.experience)}</p>
+    <button id="openMyWorkout" type="button" class="workout-icon"><i>🏋️</i>${L("See my exercises", "मेरी कसरत देखें")}</button>`;
+}
+
+$("fitnessProfileForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const p = collectProfile();
+  const fail = (en, hi) => showToast(L(en, hi));
+  if (!(p.age >= 1 && p.age <= 120)) return fail("Please enter a valid age.", "सही उम्र लिखें।");
+  if (!(p.height >= 50 && p.height <= 250)) return fail("Please enter height in cm (50–250).", "लंबाई cm में लिखें (50–250)।");
+  if (!(p.weight >= 10 && p.weight <= 300)) return fail("Please enter weight in kg (10–300).", "वजन kg में लिखें (10–300)।");
+  if (!p.activity || !p.experience || !p.food) return fail("Please complete the required fields.", "ज़रूरी जानकारी भरें।");
+
+  savedProfile = p;
+  saveStore(STORAGE.profile, p);
+  saveStore(STORAGE.plan, p);
+  renderProfileDetails();
+  renderFitnessPlan(p);
+  $("fpPlanDashboard").scrollIntoView({ behavior: "smooth" });
+  showToast(t("planSaved"));
+});
+
+/* ================= PROGRESS & BACKUP ================= */
+
+$("progressBtn").addEventListener("click", () => openProgress());
+
+function exportFitnessData() {
+  const data = {};
+  Object.values(STORAGE).forEach(key => { data[key.split("::")[0]] = readStore(key, null); });
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "fitness-pro-backup.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function importFitnessData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      const keys = Object.values(STORAGE).filter(key => data && (data[key.split("::")[0]] ?? null) !== null);
+      if (!keys.length) throw new Error("empty");
+      keys.forEach(key => saveStore(key, data[key.split("::")[0]]));
+      location.reload();
+    } catch {
+      showToast(L("Invalid backup file.", "बैकअप फ़ाइल सही नहीं है।"));
+    }
+  };
+  reader.readAsText(file);
+}
+
+$("exportFitnessData").addEventListener("click", exportFitnessData);
+$("importFitnessData").addEventListener("change", event => {
+  const file = event.target.files?.[0];
+  if (file) importFitnessData(file);
+});
+
+/* =========================================================
+   WORKOUT GUIDE (merged from the second file)
+   Placed before START so renderWorkout() can run from applyLanguage().
+   ========================================================= */
+
+/* ================= FITNESS PRO - WORKOUT GUIDE ================= */
+
+const L3 = a => a[{ en: 0, hi: 1, gu: 2 }[currentLanguage]];
+
+/* ---------- Animated figure (side view) ----------
+   A pose is [head, shoulder, elbow, hand, hip, knee, foot] as x,y pairs. */
+const POSE = {
+  stand:     [100,28, 100,48, 100,73, 100,96, 100,92, 100,122, 100,152],
+  squat:     [112,58, 104,76, 126,86, 148,86, 82,114, 116,122, 100,152],
+  curlUp:    [100,28, 100,48, 100,74, 118,56, 100,92, 100,122, 100,152],
+  pressLow:  [100,28, 100,48, 116,66, 116,44, 100,92, 100,122, 100,152],
+  pressHigh: [100,28, 100,48, 108,26, 106,4, 100,92, 100,122, 100,152],
+  pushDown:  [100,28, 100,48, 102,74, 104,100, 100,92, 100,122, 100,152],
+  pushUp:    [100,28, 100,48, 102,74, 122,62, 100,92, 100,122, 100,152],
+  wallFar:   [104,32, 100,52, 124,62, 148,54, 86,94, 76,122, 66,152],
+  wallNear:  [130,40, 122,58, 116,82, 148,58, 96,96, 80,122, 66,152],
+  sitPullUp: [88,48, 88,68, 100,46, 112,24, 84,114, 118,114, 118,150],
+  sitPullDn: [80,48, 82,68, 66,92, 92,82, 84,114, 118,114, 118,150],
+  rowOut:    [88,48, 88,68, 112,80, 138,82, 80,114, 116,108, 146,134],
+  rowIn:     [78,48, 80,68, 62,90, 88,88, 80,114, 116,108, 146,134],
+  sitPress0: [84,48, 84,68, 92,94, 108,74, 84,114, 118,114, 118,150],
+  sitPress1: [84,48, 84,68, 112,70, 140,68, 84,114, 118,114, 118,150],
+  lpBent:    [54,70, 62,88, 72,108, 90,118, 80,120, 104,86, 134,102],
+  lpOut:     [54,70, 62,88, 72,108, 90,118, 80,120, 116,100, 152,80],
+  lcOut:     [84,48, 84,68, 90,94, 104,108, 84,114, 118,114, 148,116],
+  lcIn:      [84,48, 84,68, 90,94, 104,108, 84,114, 118,114, 106,144],
+  lieDown:   [38,108, 58,112, 74,128, 68,100, 110,112, 138,90, 148,128],
+  lieUp:     [38,108, 58,112, 62,86, 62,60, 110,112, 138,90, 148,128],
+  brDown:    [36,142, 54,145, 76,148, 96,148, 100,145, 126,116, 134,150],
+  brUp:      [36,142, 54,145, 76,148, 96,148, 100,116, 130,108, 134,150],
+  crunchDn:  [40,142, 58,145, 56,126, 44,132, 100,146, 126,118, 144,150],
+  crunchUp:  [54,114, 68,128, 74,108, 62,108, 100,146, 126,118, 144,150],
+  plankA:    [42,108, 62,116, 62,146, 84,146, 108,126, 136,136, 164,148],
+  plankB:    [42,111, 62,119, 62,146, 84,146, 108,129, 136,138, 164,148],
+  walkA:     [102,28, 100,48, 86,70, 80,92, 100,92, 118,118, 136,148],
+  walkB:     [102,30, 100,50, 116,70, 130,86, 100,94, 90,124, 66,146],
+  march:     [102,28, 100,48, 118,68, 134,60, 100,92, 130,96, 124,128],
+  jackUp:    [100,24, 100,44, 122,30, 130,8, 100,88, 114,116, 132,146],
+  lunge:     [100,48, 100,68, 100,92, 100,112, 98,112, 130,120, 128,152],
+  cycleA:    [126,52, 116,68, 134,86, 148,82, 84,104, 118,102, 112,134],
+  cycleB:    [126,52, 116,68, 134,86, 148,82, 84,104, 110,122, 100,148]
+};
+
+const PROP = {
+  floor: `<path d="M10 156H190"/>`,
+  wall: `<path d="M10 156H190M154 20V156"/>`,
+  seat: `<path d="M10 156H190M66 120H104M74 120V156M70 62V120"/>`,
+  bench: `<path d="M10 156H190M26 124H116M36 124V156M106 124V156"/>`,
+  lp: `<path d="M10 156H190M40 76L74 130H96"/><path d="M142 58L170 118" stroke-width="7"/>`,
+  cable: `<path d="M10 156H190M66 120H104M74 120V156M112 4V20M172 4V156M112 4H172"/>`,
+  row: `<path d="M10 156H190M60 120H104M70 120V156M150 70V156"/>`,
+  push: `<path d="M10 156H190M136 6H176V156M136 6V34"/>`,
+  tread: `<path d="M50 156H156M150 156L166 66H150"/>`,
+  cycle: `<path d="M10 156H190M70 108H98M84 108L104 130L148 84M104 130V156"/><circle cx="106" cy="134" r="16"/>`
+};
+
+/* id: [poseA, poseB, prop, weightInHand, [name], [muscle], [steps], [mistake]] */
+const M = (a, b, prop, weight, name, muscle, how, avoid) => ({ a, b, prop, weight, name, muscle, how, avoid });
+const LEGS = ["Legs and hips", "पैर और कूल्हे", "પગ અને થાપા"];
+const CHEST = ["Chest and arms", "छाती और बाँह", "છાતી અને હાથ"];
+const BACK = ["Back", "पीठ", "પીઠ"];
+const CORE = ["Stomach and core", "पेट और कोर", "પેટ અને કોર"];
+const ARMS = ["Arms", "बाँहें", "હાથ"];
+const HEART = ["Heart and stamina", "दिल और स्टैमिना", "હૃદય અને સ્ટેમિના"];
+
+const EX = {
+  treadmill: M("walkA","walkB","tread",0, ["Treadmill walk","ट्रेडमिल पर चलना","ટ્રેડમિલ પર ચાલવું"], HEART,
+    [["Start slow and clip on the safety key.","Look ahead, swing your arms.","Raise speed so you can still talk."],["धीरे शुरू करें और सेफ़्टी क्लिप लगाएँ।","सामने देखें, हाथ हिलाएँ।","गति इतनी रखें कि बात कर सकें।"],["ધીમે શરૂ કરો અને સેફ્ટી ક્લિપ લગાવો.","સામે જુઓ, હાથ હલાવો.","ગતિ એટલી રાખો કે વાત કરી શકો."]],
+    ["Do not hang on the handles.","हैंडल पर लटकें नहीं।","હેન્ડલ પર લટકશો નહીં."]),
+  cycle: M("cycleA","cycleB","cycle",0, ["Exercise cycle","एक्सरसाइज़ साइकिल","એક્સરસાઇઝ સાયકલ"], HEART,
+    [["Set the seat at hip height.","Pedal smoothly.","Add resistance slowly."],["सीट कूल्हे की ऊँचाई पर रखें।","आराम से पैडल मारें।","रेज़िस्टेंस धीरे बढ़ाएँ।"],["સીટ થાપાની ઊંચાઈએ રાખો.","સરખી ગતિએ પેડલ મારો.","રેઝિસ્ટન્સ ધીમે વધારો."]],
+    ["Do not set the seat too low.","सीट बहुत नीची न रखें।","સીટ બહુ નીચી ન રાખો."]),
+  legpress: M("lpBent","lpOut","lp",0, ["Leg press","लेग प्रेस","લેગ પ્રેસ"], LEGS,
+    [["Keep your back on the pad, feet shoulder width.","Push the plate with your heels.","Return slowly."],["पीठ पैड से लगाएँ, पैर कंधे जितने खुले।","एड़ी से प्लेट धकेलें।","धीरे वापस लाएँ।"],["પીઠ પેડને અડાડો, પગ ખભા જેટલા પહોળા.","એડીથી પ્લેટ ધકેલો.","ધીમે પાછા લાવો."]],
+    ["Never lock your knees.","घुटने पूरी तरह लॉक न करें।","ઘૂંટણ પૂરા લૉક ન કરો."]),
+  legcurl: M("lcOut","lcIn","seat",0, ["Seated leg curl","सीटेड लेग कर्ल","સીટેડ લેગ કર્લ"], LEGS,
+    [["Sit with the pad above your ankles.","Bend your knees to pull down.","Come up slowly."],["पैड टखने के ऊपर रखकर बैठें।","घुटने मोड़कर नीचे खींचें।","धीरे ऊपर लाएँ।"],["પેડ ઘૂંટીની ઉપર રાખી બેસો.","ઘૂંટણ વાળીને નીચે ખેંચો.","ધીમે ઉપર લાવો."]],
+    ["Do not jerk the weight.","झटका न दें।","ઝટકો ન મારો."]),
+  goblet: M("stand","squat","floor",1, ["Goblet squat","गॉबलेट स्क्वाट","ગોબ્લેટ સ્ક્વૉટ"], LEGS,
+    [["Hold one dumbbell at your chest.","Sit back and down.","Stand up through your heels."],["एक डम्बल छाती के पास पकड़ें।","कूल्हे पीछे करके बैठें।","एड़ी पर ज़ोर देकर खड़े हों।"],["એક ડમ્બેલ છાતી પાસે પકડો.","થાપા પાછળ લઈ બેસો.","એડી પર ભાર આપી ઊભા થાઓ."]],
+    ["Do not round your back.","पीठ गोल न करें।","પીઠ ગોળ ન વાળો."]),
+  chestpress: M("sitPress0","sitPress1","seat",0, ["Chest press machine","चेस्ट प्रेस मशीन","ચેસ્ટ પ્રેસ મશીન"], CHEST,
+    [["Set handles level with your chest.","Push forward and breathe out.","Come back slowly."],["हैंडल छाती की ऊँचाई पर रखें।","साँस छोड़ते हुए आगे धकेलें।","धीरे वापस आएँ।"],["હેન્ડલ છાતીની ઊંચાઈએ રાખો.","શ્વાસ છોડતાં આગળ ધકેલો.","ધીમે પાછા આવો."]],
+    ["Do not lift your back off the pad.","पीठ पैड से न उठाएँ।","પીઠ પેડ પરથી ન ઉઠાવો."]),
+  dbbench: M("lieDown","lieUp","bench",1, ["Dumbbell bench press","डम्बल बेंच प्रेस","ડમ્બેલ બેન્ચ પ્રેસ"], CHEST,
+    [["Lie with feet firm.","Push dumbbells up over your chest.","Lower slowly to chest level."],["पैर टिकाकर लेटें।","डम्बल छाती के ऊपर उठाएँ।","धीरे छाती तक लाएँ।"],["પગ ટેકવીને સૂઓ.","ડમ્બેલ છાતી ઉપર ઊંચકો.","ધીમે છાતી સુધી લાવો."]],
+    ["Ask someone to watch when the weight is heavy.","भारी वजन में किसी को साथ रखें।","ભારે વજન હોય તો કોઈને સાથે રાખો."]),
+  latpull: M("sitPullUp","sitPullDn","cable",0, ["Lat pulldown","लैट पुलडाउन","લેટ પુલડાઉન"], BACK,
+    [["Hold the bar a little wide.","Pull to your upper chest.","Raise it slowly."],["बार थोड़ा चौड़ा पकड़ें।","ऊपरी छाती तक खींचें।","धीरे ऊपर जाने दें।"],["બાર થોડો પહોળો પકડો.","છાતીના ઉપરના ભાગ સુધી ખેંચો.","ધીમે ઉપર જવા દો."]],
+    ["Never pull behind your neck.","गर्दन के पीछे न खींचें।","ગરદન પાછળ ન ખેંચો."]),
+  row: M("rowOut","rowIn","row",0, ["Seated cable row","सीटेड रो","સીટેડ રો"], BACK,
+    [["Sit tall, knees soft.","Pull the handle to your stomach.","Stretch arms out slowly."],["सीधे बैठें, घुटने थोड़े मुड़े।","हैंडल पेट तक खींचें।","हाथ धीरे सीधे करें।"],["સીધા બેસો, ઘૂંટણ થોડા વળેલા.","હેન્ડલ પેટ સુધી ખેંચો.","હાથ ધીમે સીધા કરો."]],
+    ["Do not swing your body.","शरीर न झुलाएँ।","શરીરને ઝૂલાવશો નહીં."]),
+  shoulder: M("pressLow","pressHigh","floor",1, ["Shoulder press","शोल्डर प्रेस","શોલ્ડર પ્રેસ"], ["Shoulders","कंधे","ખભા"],
+    [["Hold dumbbells at shoulder height.","Push straight up.","Lower with control."],["डम्बल कंधे के पास रखें।","सीधे ऊपर उठाएँ।","धीरे नीचे लाएँ।"],["ડમ્બેલ ખભા પાસે રાખો.","સીધા ઉપર ઊંચકો.","ધીમે નીચે લાવો."]],
+    ["Do not arch your lower back.","कमर पीछे न मोड़ें।","કમર પાછળ ન વાળો."]),
+  curl: M("stand","curlUp","floor",1, ["Biceps curl","बाइसेप कर्ल","બાઇસેપ કર્લ"], ARMS,
+    [["Elbows close to your sides.","Curl the weight up.","Lower slowly."],["कोहनी शरीर से लगाएँ।","वजन ऊपर मोड़ें।","धीरे नीचे लाएँ।"],["કોણી શરીર પાસે રાખો.","વજન ઉપર વાળો.","ધીમે નીચે લાવો."]],
+    ["Do not swing your back.","पीठ से झटका न दें।","પીઠથી ઝટકો ન આપો."]),
+  pushdown: M("pushUp","pushDown","push",0, ["Triceps pushdown","ट्राइसेप पुशडाउन","ટ્રાઇસેપ પુશડાઉન"], ARMS,
+    [["Stand at the cable, elbows tucked.","Push down until arms are straight.","Return slowly."],["केबल के पास खड़े हों, कोहनी सटाकर।","हाथ सीधे होने तक दबाएँ।","धीरे वापस लाएँ।"],["કેબલ પાસે ઊભા રહો, કોણી ચોંટેલી.","હાથ સીધા થાય ત્યાં સુધી દબાવો.","ધીમે પાછા લાવો."]],
+    ["Move only your forearms.","सिर्फ़ कोहनी से नीचे का हाथ हिलाएँ।","ફક્ત કોણીથી નીચેનો હાથ હલાવો."]),
+  plank: M("plankA","plankB","floor",0, ["Plank","प्लैंक","પ્લૅન્ક"], CORE,
+    [["Elbows under shoulders.","Keep body in one line.","Breathe normally and hold."],["कोहनी कंधे के नीचे।","शरीर एक सीध में रखें।","सामान्य साँस लेते हुए रुकें।"],["કોણી ખભા નીચે.","શરીર એક સીધી રેખામાં રાખો.","સામાન્ય શ્વાસ લેતાં રોકાઓ."]],
+    ["Do not let your hips drop.","कमर नीचे न झुकने दें।","કમર નીચે ન ઢળવા દો."]),
+  crunch: M("crunchDn","crunchUp","floor",0, ["Crunch","क्रंच","ક્રંચ"], CORE,
+    [["Lie with knees bent.","Lift shoulders a little.","Lower slowly."],["घुटने मोड़कर लेटें।","कंधे थोड़े उठाएँ।","धीरे नीचे आएँ।"],["ઘૂંટણ વાળીને સૂઓ.","ખભા થોડા ઊંચકો.","ધીમે નીચે આવો."]],
+    ["Do not pull your neck.","गर्दन न खींचें।","ગરદન ન ખેંચો."]),
+  squat: M("stand","squat","floor",0, ["Squat","स्क्वाट","સ્ક્વૉટ"], LEGS,
+    [["Feet shoulder width.","Sit back as if on a chair.","Stand up."],["पैर कंधे जितने खुले।","कुर्सी पर बैठने जैसा करें।","खड़े हों।"],["પગ ખભા જેટલા પહોળા.","ખુરશી પર બેસતા હો તેમ કરો.","ઊભા થાઓ."]],
+    ["Keep heels on the floor.","एड़ी ज़मीन पर रखें।","એડી જમીન પર રાખો."]),
+  wallpush: M("wallFar","wallNear","wall",0, ["Wall push-up","दीवार पुश-अप","દીવાલ પુશ-અપ"], CHEST,
+    [["Hands on the wall at chest height.","Bend elbows, chest towards wall.","Push back."],["हाथ छाती की ऊँचाई पर दीवार पर रखें।","कोहनी मोड़कर पास आएँ।","वापस धकेलें।"],["હાથ છાતીની ઊંચાઈએ દીવાલ પર રાખો.","કોણી વાળી નજીક આવો.","પાછા ધકેલો."]],
+    ["Keep your body straight.","शरीर सीधा रखें।","શરીર સીધું રાખો."]),
+  bridge: M("brDown","brUp","floor",0, ["Glute bridge","ग्लूट ब्रिज","ગ્લૂટ બ્રિજ"], LEGS,
+    [["Lie with knees bent.","Lift your hips.","Hold 2 seconds, lower."],["घुटने मोड़कर लेटें।","कमर ऊपर उठाएँ।","2 सेकंड रुककर नीचे लाएँ।"],["ઘૂંટણ વાળીને સૂઓ.","કમર ઉપર ઊંચકો.","2 સેકન્ડ રોકી નીચે લાવો."]],
+    ["Do not over-arch your back.","पीठ ज़्यादा न मोड़ें।","પીઠ વધુ ન વાળો."]),
+  lunge: M("stand","lunge","floor",0, ["Lunge","लंज","લંજ"], LEGS,
+    [["Step forward.","Bend both knees.","Push back and change legs."],["एक कदम आगे रखें।","दोनों घुटने मोड़ें।","वापस आकर पैर बदलें।"],["એક પગલું આગળ મૂકો.","બંને ઘૂંટણ વાળો.","પાછા આવી પગ બદલો."]],
+    ["Hold a wall if you lose balance.","संतुलन बिगड़े तो दीवार पकड़ें।","સંતુલન બગડે તો દીવાલ પકડો."]),
+  march: M("stand","march","floor",0, ["Marching in place","एक जगह मार्च","એક જગ્યાએ માર્ચ"], HEART,
+    [["Stand tall.","Lift knees one by one.","Swing your arms."],["सीधे खड़े हों।","बारी-बारी घुटने उठाएँ।","हाथ हिलाएँ।"],["સીધા ઊભા રહો.","વારાફરતી ઘૂંટણ ઊંચકો.","હાથ હલાવો."]],
+    ["Land softly.","पैर धीरे रखें।","પગ હળવેથી મૂકો."]),
+  jack: M("stand","jackUp","floor",0, ["Jumping jack","जंपिंग जैक","જમ્પિંગ જેક"], HEART,
+    [["Stand with feet together.","Jump feet apart, arms up.","Jump back."],["पैर साथ रखकर खड़े हों।","कूदकर पैर खोलें, हाथ ऊपर।","वापस कूदें।"],["પગ ભેગા રાખી ઊભા રહો.","કૂદીને પગ પહોળા, હાથ ઉપર.","પાછા કૂદો."]],
+    ["Skip this if your knees hurt.","घुटने दुखें तो न करें।","ઘૂંટણ દુખે તો ન કરો."])
+};
+
+/* ---------- Premium anatomical figure (grey body + hot muscle highlight) ---------- */
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const SKIN = "#e4e7ec", OUT = "#23262d", HOT = "#ff6a35", HOT2 = "#ffb08a";
+const f1 = n => n.toFixed(1);
+const seg = (a, b, w, c) => `<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="${c}" stroke-width="${w}"/>`;
+const outline = (a, b, w) => seg(a, b, w + 4, OUT);
+const limb = (a, b, w) => seg(a, b, w, SKIN) + seg(a, b, w * 0.32, "#fafbfc");
+const hot = ([a, b, w]) => seg(a, b, w, HOT) + seg(a, b, w * 0.4, HOT2);
+
+/* [from, to, width, layer] layer 0 = body, 1 = arm */
+const HL = Object.fromEntries([
+  ["Legs and hips", j => [[j.P, j.K, 15, 0], [j.K, j.F, 9, 0]]],
+  ["Chest and arms", j => [[j.S, lerp(j.S, j.P, 0.5), 17, 0], [j.S, j.E, 8, 1]]],
+  ["Back", j => [[j.S, lerp(j.S, j.P, 0.6), 19, 0]]],
+  ["Stomach and core", j => [[lerp(j.S, j.P, 0.4), lerp(j.S, j.P, 0.96), 17, 0]]],
+  ["Arms", j => [[j.S, j.E, 9, 1], [j.E, j.W, 8, 1]]],
+  ["Shoulders", j => [[j.S, lerp(j.S, j.E, 0.5), 15, 1]]],
+  ["Heart and stamina", j => [[j.S, j.P, 13, 0], [j.P, j.K, 12, 0]]]
+]);
+
+const figure = (id, tag = "") =>
+  `<div class="fig-wrap"><svg class="fig" viewBox="0 0 200 165" data-ex="${id}" role="img" aria-label="${L3(EX[id].name)}"></svg><span class="fig-badge">${tag}</span></div>`;
+
+function drawFigures(time) {
+  const phase = (1 - Math.cos(time / 500)) / 2;
+  document.querySelectorAll("#workoutPage:not([hidden]) svg.fig").forEach(svg => {
+    const x = EX[svg.dataset.ex];
+    const q = POSE[x.a].map((v, i) => v + (POSE[x.b][i] - v) * phase);
+    const pt = i => [q[i * 2], q[i * 2 + 1]];
+    const j = { H: pt(0), S: pt(1), E: pt(2), W: pt(3), P: pt(4), K: pt(5), F: pt(6) };
+    const marks = (HL[x.muscle[0]] || (() => []))(j);
+    const body = [[j.P, j.K, 21], [j.K, j.F, 15], [j.S, j.P, 27], [j.H, j.S, 11]];
+    const arm = [[j.S, j.E, 15], [j.E, j.W, 12]];
+    const [hx, hy] = j.H;
+    const [wx, wy] = j.W;
+    const wire = (x1, y1) => `<path d="M${x1} ${y1}L${f1(wx)} ${f1(wy)}" stroke="#8a92a1" stroke-width="2.5"/>`;
+    const cable = x.prop === "cable" ? wire(112, 20) : x.prop === "push" ? wire(136, 34) : x.prop === "row" ? wire(150, 82) : "";
+    const bell = x.weight
+      ? `<path d="M${f1(wx - 9)} ${f1(wy)}h18" stroke="#9aa0ab" stroke-width="3"/>` +
+        [-10, 10].map(d => `<circle cx="${f1(wx + d)}" cy="${f1(wy)}" r="6" fill="#2a2c33" stroke="#0d0e11" stroke-width="1.5"/>`).join("")
+      : "";
+    svg.innerHTML = `<g stroke="#69707d" stroke-width="4" fill="none">${PROP[x.prop]}</g>${cable}
+      ${body.map(s => outline(...s)).join("")}${body.map(s => limb(...s)).join("")}
+      ${marks.filter(m => !m[3]).map(hot).join("")}
+      ${seg(j.P, lerp(j.P, j.S, 0.2), 26, "#1a1b20")}${seg(j.P, lerp(j.P, j.K, 0.5), 23, "#1a1b20")}
+      ${arm.map(s => outline(...s)).join("")}${arm.map(s => limb(...s)).join("")}
+      ${marks.filter(m => m[3]).map(hot).join("")}
+      <circle cx="${f1(j.F[0])}" cy="${f1(j.F[1])}" r="6.5" fill="${SKIN}" stroke="${OUT}" stroke-width="2"/>
+      <circle cx="${f1(wx)}" cy="${f1(wy)}" r="6.5" fill="${SKIN}" stroke="${OUT}" stroke-width="2"/>${bell}
+      <circle cx="${f1(hx)}" cy="${f1(hy)}" r="11.5" fill="#eceef2" stroke="${OUT}" stroke-width="2.5"/>
+      <path d="M${f1(hx - 10.5)} ${f1(hy - 1)}A10.5 10.5 0 0 1 ${f1(hx + 10.5)} ${f1(hy - 1)}" stroke="#2b2c33" stroke-width="5.5" fill="none"/>`;
+  });
+}
+
+let figTime = 0;
+(function loop(time) {
+  if (!document.body.classList.contains("fig-paused")) figTime = time || 0;
+  drawFigures(figTime);
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- Plan from the person's profile ---------- */
+const DAYS_BY_PLACE = {
+  Gym: {
+    full: ["treadmill", "legpress", "chestpress", "latpull", "shoulder", "plank"],
+    fullB: ["cycle", "goblet", "row", "dbbench", "legcurl", "crunch"],
+    push: ["treadmill", "dbbench", "chestpress", "shoulder", "pushdown", "plank"],
+    pull: ["cycle", "latpull", "row", "curl", "crunch", "plank"],
+    legs: ["cycle", "goblet", "legpress", "legcurl", "lunge", "bridge"],
+    cardio: ["treadmill", "cycle", "plank", "crunch"]
+  },
+  Home: {
+    full: ["march", "squat", "wallpush", "bridge", "plank"],
+    fullB: ["march", "lunge", "wallpush", "crunch", "bridge"],
+    cardio: ["march", "squat", "lunge", "plank"]
+  }
+};
+
+const DAY_NAME = {
+  full: ["Full body A", "पूरा शरीर A", "આખું શરીર A"], fullB: ["Full body B", "पूरा शरीर B", "આખું શરીર B"],
+  push: ["Chest, shoulders, triceps", "छाती, कंधे, ट्राइसेप", "છાતી, ખભા, ટ્રાઇસેપ"],
+  pull: ["Back and biceps", "पीठ और बाइसेप", "પીઠ અને બાઇસેપ"], legs: ["Legs", "पैर", "પગ"],
+  cardio: ["Cardio and core", "कार्डियो और कोर", "કાર્ડિયો અને કોર"]
+};
+
+/* ---------- MORE WORKOUTS (new poses, exercises and day plans) ---------- */
+const SHOULD = ["Shoulders", "कंधे", "ખભા"];
+
+Object.assign(POSE, {
+  pushUpA: [40,100, 60,108, 61,128, 62,148, 110,122, 138,134, 164,148],
+  pushDn:  [38,130, 58,134, 84,140, 62,148, 108,140, 136,144, 164,148],
+  ktA:     [56,92, 68,110, 84,132, 94,146, 100,142, 138,124, 172,112],
+  ktB:     [56,92, 68,110, 84,132, 94,146, 100,142, 126,104, 148,128],
+  frUp:    [100,28, 100,48, 122,50, 148,50, 100,92, 100,122, 100,152],
+  dbrA:    [138,58, 124,72, 126,98, 128,124, 86,94, 90,124, 84,152],
+  dbrB:    [138,58, 124,72, 104,88, 120,106, 86,94, 90,124, 84,152],
+  rdlB:    [140,70, 126,78, 128,102, 130,126, 84,96, 90,124, 86,152],
+  calfUp:  [100,20, 100,40, 100,65, 100,88, 100,84, 100,116, 100,152],
+  mcB:     [42,108, 62,116, 62,146, 84,146, 108,126, 82,130, 104,148],
+  lrDn:    [30,142, 48,145, 70,148, 90,148, 96,146, 130,148, 164,150],
+  lrUp:    [30,142, 48,145, 70,148, 90,148, 96,146, 98,114, 100,84],
+  shrugUp: [100,22, 100,42, 100,70, 100,94, 100,92, 100,122, 100,152]
+});
+
+Object.assign(EX, {
+  pushup: M("pushUpA","pushDn","floor",0, ["Push-up","पुश-अप","પુશ-અપ"], CHEST,
+    [["Hands under shoulders, body in one line.","Lower your chest slowly.","Push up and breathe out."],["हाथ कंधों के नीचे, शरीर एक सीध में।","छाती धीरे नीचे लाएँ।","साँस छोड़ते हुए ऊपर धकेलें।"],["હાથ ખભા નીચે, શરીર એક સીધી રેખામાં.","છાતી ધીમે નીચે લાવો.","શ્વાસ છોડતાં ઉપર ધકેલો."]],
+    ["Do not let your hips sag.","कमर नीचे न झुकने दें।","કમર નીચે ન ઢળવા દો."]),
+  kneetuck: M("ktA","ktB","floor",0, ["Seated knee tuck","सीटेड नी टक","સીટેડ ની ટક"], CORE,
+    [["Sit leaning back, hands on the floor.","Pull knees towards your chest.","Stretch legs out slowly."],["पीछे झुककर बैठें, हाथ ज़मीन पर।","घुटने छाती की ओर खींचें।","पैर धीरे सीधे करें।"],["પાછળ ઝૂકીને બેસો, હાથ જમીન પર.","ઘૂંટણ છાતી તરફ ખેંચો.","પગ ધીમે સીધા કરો."]],
+    ["Do not hold your breath.","साँस न रोकें।","શ્વાસ રોકશો નહીં."]),
+  frontraise: M("pushDown","frUp","floor",1, ["Front raise","फ्रंट रेज़","ફ્રન્ટ રેઝ"], SHOULD,
+    [["Hold dumbbells in front of your thighs.","Raise arms to shoulder height.","Lower slowly."],["डम्बल जाँघों के सामने पकड़ें।","हाथ कंधे की ऊँचाई तक उठाएँ।","धीरे नीचे लाएँ।"],["ડમ્બેલ સાથળ સામે પકડો.","હાથ ખભાની ઊંચાઈ સુધી ઊંચકો.","ધીમે નીચે લાવો."]],
+    ["Do not lean back.","पीछे न झुकें।","પાછળ ન ઝૂકો."]),
+  dbrow: M("dbrA","dbrB","floor",1, ["Dumbbell row","डम्बल रो","ડમ્બેલ રો"], BACK,
+    [["Bend forward, back flat, weights hanging.","Pull elbows back, squeeze your back.","Lower slowly."],["आगे झुकें, पीठ सीधी, वजन नीचे लटका।","कोहनी पीछे खींचें, पीठ सिकोड़ें।","धीरे नीचे लाएँ।"],["આગળ ઝૂકો, પીઠ સીધી, વજન નીચે લટકતું.","કોણી પાછળ ખેંચો, પીઠ સંકોચો.","ધીમે નીચે લાવો."]],
+    ["Do not round your back.","पीठ गोल न करें।","પીઠ ગોળ ન વાળો."]),
+  rdl: M("stand","rdlB","floor",1, ["Romanian deadlift","रोमानियन डेडलिफ्ट","રોમાનિયન ડેડલિફ્ટ"], LEGS,
+    [["Hold dumbbells, knees slightly bent.","Push hips back, lower weights along legs.","Stand up squeezing your hips."],["डम्बल पकड़ें, घुटने थोड़े मुड़े।","कूल्हे पीछे करें, वजन पैरों के साथ नीचे।","कूल्हे दबाते हुए खड़े हों।"],["ડમ્બેલ પકડો, ઘૂંટણ થોડા વળેલા.","થાપા પાછળ લઈ વજન પગ સાથે નીચે લાવો.","થાપા દબાવતાં ઊભા થાઓ."]],
+    ["Keep your back straight, never round it.","पीठ सीधी रखें, गोल न करें।","પીઠ સીધી રાખો, ગોળ ન કરો."]),
+  calf: M("stand","calfUp","floor",0, ["Calf raise","काफ़ रेज़","કાફ રેઝ"], LEGS,
+    [["Stand tall, hold a wall for balance.","Rise up on your toes.","Lower your heels slowly."],["सीधे खड़े हों, संतुलन के लिए दीवार पकड़ें।","पंजों पर ऊपर उठें।","एड़ी धीरे नीचे लाएँ।"],["સીધા ઊભા રહો, સંતુલન માટે દીવાલ પકડો.","પંજા પર ઊંચા થાઓ.","એડી ધીમે નીચે લાવો."]],
+    ["Do not bounce.","उछलें नहीं।","ઉછળશો નહીં."]),
+  climber: M("plankA","mcB","floor",0, ["Mountain climber","माउंटेन क्लाइंबर","માઉન્ટેન ક્લાઇમ્બર"], CORE,
+    [["Start in a high plank.","Bring one knee towards your chest.","Switch legs at a steady pace."],["ऊँचे प्लैंक में शुरू करें।","एक घुटना छाती की ओर लाएँ।","एक समान गति से पैर बदलें।"],["ઊંચા પ્લૅન્કમાં શરૂ કરો.","એક ઘૂંટણ છાતી તરફ લાવો.","એકસરખી ગતિએ પગ બદલો."]],
+    ["Do not raise your hips.","कमर ऊपर न उठाएँ।","કમર ઉપર ન ઉઠાવો."]),
+  legraise: M("lrDn","lrUp","floor",0, ["Leg raise","लेग रेज़","લેગ રેઝ"], CORE,
+    [["Lie flat, hands by your sides.","Raise straight legs up.","Lower slowly without touching the floor."],["सीधे लेटें, हाथ बगल में।","सीधे पैर ऊपर उठाएँ।","बिना ज़मीन छुए धीरे नीचे लाएँ।"],["સીધા સૂઓ, હાથ બાજુમાં.","સીધા પગ ઉપર ઊંચકો.","જમીનને અડ્યા વિના ધીમે નીચે લાવો."]],
+    ["Do not arch your lower back.","कमर ऊपर न मोड़ें।","કમર ઊંચી ન વાળો."]),
+  hammer: M("stand","curlUp","floor",1, ["Hammer curl","हैमर कर्ल","હેમર કર્લ"], ARMS,
+    [["Hold dumbbells with palms facing in.","Curl up keeping elbows still.","Lower slowly."],["डम्बल ऐसे पकड़ें कि हथेलियाँ अंदर की ओर हों।","कोहनी स्थिर रखकर ऊपर मोड़ें।","धीरे नीचे लाएँ।"],["ડમ્બેલ એવી રીતે પકડો કે હથેળી અંદર તરફ રહે.","કોણી સ્થિર રાખી ઉપર વાળો.","ધીમે નીચે લાવો."]],
+    ["Do not swing the weights.","वजन झुलाएँ नहीं।","વજન ઝૂલાવશો નહીં."]),
+  shrug: M("stand","shrugUp","floor",1, ["Shoulder shrug","शोल्डर श्रग","શોલ્ડર શ્રગ"], SHOULD,
+    [["Hold dumbbells by your sides.","Lift shoulders towards your ears.","Hold 1 second, lower."],["डम्बल बगल में पकड़ें।","कंधे कानों की ओर उठाएँ।","1 सेकंड रुकें, नीचे लाएँ।"],["ડમ્બેલ બાજુમાં પકડો.","ખભા કાન તરફ ઊંચકો.","1 સેકન્ડ રોકી નીચે લાવો."]],
+    ["Do not roll your shoulders.","कंधे गोल न घुमाएँ।","ખભા ગોળ ન ફેરવો."])
+});
+
+Object.assign(DAYS_BY_PLACE.Gym, {
+  full:   ["treadmill", "legpress", "chestpress", "latpull", "shoulder", "curl", "plank", "legraise"],
+  fullB:  ["cycle", "goblet", "row", "dbbench", "legcurl", "rdl", "crunch"],
+  push:   ["treadmill", "dbbench", "chestpress", "pushup", "shoulder", "frontraise", "pushdown", "plank"],
+  pull:   ["cycle", "latpull", "row", "dbrow", "curl", "hammer", "shrug", "crunch"],
+  legs:   ["cycle", "goblet", "legpress", "legcurl", "rdl", "lunge", "calf", "bridge"],
+  cardio: ["treadmill", "cycle", "jack", "climber", "plank", "kneetuck"],
+  core:   ["treadmill", "plank", "crunch", "legraise", "kneetuck", "climber"]
+});
+Object.assign(DAYS_BY_PLACE.Home, {
+  full:   ["march", "squat", "wallpush", "bridge", "calf", "kneetuck", "plank"],
+  fullB:  ["jack", "lunge", "pushup", "crunch", "bridge", "legraise", "plank"],
+  cardio: ["march", "jack", "squat", "lunge", "climber", "plank"],
+  upper:  ["jack", "pushup", "wallpush", "climber", "plank", "kneetuck"],
+  lower:  ["march", "squat", "lunge", "bridge", "calf", "legraise"],
+  core:   ["march", "plank", "crunch", "kneetuck", "legraise", "climber"]
+});
+Object.assign(DAY_NAME, {
+  upper: ["Upper body", "ऊपरी शरीर", "ઉપરનું શરીર"],
+  lower: ["Lower body", "निचला शरीर", "નીચેનું શરીર"],
+  core:  ["Core and abs", "कोर और पेट", "કોર અને પેટ"]
+});
+
+/* Badge shown on each figure, e.g. 3X12 */
+function badgeText(p, id) {
+  const s = dose(p, id)[0];
+  const m = s.match(/(\d+) sets × (.+?) (reps|sec)/);
+  if (m) return `${m[1]}X${m[2]}${m[3] === "sec" ? "s" : ""}`;
+  return s.toUpperCase();
+}
+
+let workoutDay = 0;
+
+function weekPlan(p) {
+  const gym = p.location === "Gym";
+  const set = DAYS_BY_PLACE[gym ? "Gym" : "Home"];
+  const n = Math.min(6, Math.max(1, safeNumber(p.days, 3)));
+  let order = gym ? ["full", "fullB", "cardio", "full", "fullB", "core"]
+                  : ["full", "upper", "lower", "cardio", "fullB", "core"];
+  if (gym && p.experience !== "Beginner" && p.age >= 18 && n >= 3) order = ["push", "pull", "legs", "push", "pull", "legs"];
+  if (p.goal === "Stamina") order = gym ? ["cardio", "full", "cardio", "fullB", "cardio", "full"]
+                                        : ["cardio", "full", "cardio", "lower", "cardio", "upper"];
+  /* Beginners start with wall push-ups instead of floor push-ups */
+  const tune = ids => [...new Set(ids.map(i => (p.experience === "Beginner" && i === "pushup" ? "wallpush" : i)))];
+  return order.slice(0, n).map(key => ({ key, ids: tune(set[key] || set.full) }));
+}
+
+function dose(p, id) {
+  if (["treadmill", "cycle"].includes(id)) return [`${p.experience === "Beginner" ? 8 : 15} min`, `${p.experience === "Beginner" ? 8 : 15} मिनट`, `${p.experience === "Beginner" ? 8 : 15} મિનિટ`];
+  const easy = p.experience === "Beginner" || p.age < 18;
+  const sets = easy ? 2 : p.experience === "Experienced" ? 4 : 3;
+  if (["plank", "march", "jack", "climber"].includes(id)) {
+    const s = easy ? 20 : 40;
+    return [`${sets} sets × ${s} sec`, `${sets} सेट × ${s} सेकंड`, `${sets} સેટ × ${s} સેકન્ડ`];
+  }
+  const reps = p.age < 18 ? "10–15" : p.goal === "Strength" && !easy ? "6–10" : "10–12";
+  return [`${sets} sets × ${reps} reps`, `${sets} सेट × ${reps} बार`, `${sets} સેટ × ${reps} વાર`];
+}
+
+const doneStore = () => readStore(STORAGE.done, {});
+
+function renderWorkout() {
+  const box = $("workoutContent");
+  if (!box) return;
+  $("workoutTitle").textContent = L3(["My Workout", "मेरी कसरत", "મારી કસરત"]);
+  $("workoutCardTitle").textContent = $("workoutTitle").textContent;
+  $("workoutCardText").textContent = L3(["Exercises chosen for you, with moving demonstrations.", "आपके लिए चुनी कसरत, चलती आकृति के साथ।", "તમારા માટે પસંદ કરેલી કસરત, ચાલતી આકૃતિ સાથે."]);
+
+  const p = savedProfile;
+  if (!p) {
+    box.innerHTML = `<div class="profile-card"><p>${L3(["First fill in your details. Then your exercises appear here.", "पहले अपनी जानकारी भरें। फिर आपकी कसरत यहाँ दिखेगी।", "પહેલા તમારી માહિતી ભરો. પછી તમારી કસરત અહીં દેખાશે."])}</p>
+      <button type="button" id="makeProfile">${t("createPlan")}</button></div>`;
+    $("makeProfile").onclick = () => showPage("fitnessProfilePage");
+    return;
+  }
+
+  const concern = p.health === "Yes" || Boolean(p.healthDetails);
+  const week = concern ? [{ key: "cardio", ids: ["march"] }] : weekPlan(p);
+  workoutDay = Math.min(workoutDay, week.length - 1);
+  const day = week[workoutDay];
+  const done = doneStore()[today()] || [];
+  const doneN = day.ids.filter(id => done.includes(id)).length;
+  const note = concern
+    ? ["You mentioned a health concern, so only gentle walking is shown. Ask your doctor before other exercise.", "आपने स्वास्थ्य समस्या बताई है, इसलिए केवल हल्की गतिविधि दिखाई है। बाकी कसरत से पहले डॉक्टर से पूछें।", "તમે આરોગ્ય સમસ્યા જણાવી છે, તેથી ફક્ત હળવી કસરત બતાવી છે. બીજી કસરત પહેલા ડૉક્ટરને પૂછો."]
+    : p.age < 18
+    ? ["Use light weights only, with a trainer watching.", "केवल हल्का वजन लें, ट्रेनर की देखरेख में।", "ફક્ત હળવું વજન લો, ટ્રેનરની દેખરેખમાં."]
+    : ["Warm up 5 minutes. Pick a weight you can lift with good form. Rest 60–90 seconds between sets.", "5 मिनट वार्म-अप करें। उतना वजन लें जो सही तरीके से उठ सके। सेट के बीच 60–90 सेकंड आराम।", "5 મિનિટ વૉર્મ-અપ કરો. સાચી રીતે ઊંચકી શકો તેટલું વજન લો. સેટ વચ્ચે 60–90 સેકન્ડ આરામ."];
+
+  box.innerHTML = `
+    <div class="wk-hero"><strong>${L3(["WORK <em>HARD</em>", "कड़ी <em>मेहनत</em>", "સખત <em>મહેનત</em>"])}</strong><small>${L3(["No shortcuts. Every rep counts.", "कोई शॉर्टकट नहीं। हर रेप मायने रखता है।", "કોઈ શૉર્ટકટ નહીં. દરેક રેપ ગણાય છે."])}</small></div>
+    <p class="today-line">📅 ${longDate(new Date())} · ${show(p.location)}</p>
+    <p class="note">${L3(note)}</p>
+    ${safeNumber(p.days) >= 7 && !concern ? `<p class="note">🛌 ${L3(["Keep one day for rest, so 6 workout days are shown.", "एक दिन आराम रखें, इसलिए 6 दिन की कसरत दिखाई है।", "એક દિવસ આરામ રાખો, તેથી 6 દિવસની કસરત બતાવી છે."])}</p>` : ""}
+    <div class="day-tabs">${week.map((d, i) => `<button type="button" data-day="${i}" class="${i === workoutDay ? "active" : ""}">${L("Day", "दिन")} ${i + 1}</button>`).join("")}</div>
+    <h3>${concern ? "" : L3(DAY_NAME[day.key])}</h3>
+    <button type="button" class="pause">⏯ ${L3(["Pause / play animation", "एनिमेशन रोकें / चलाएँ", "એનિમેશન રોકો / ચલાવો"])}</button>
+    <div class="wk-progress"><div><span>${doneN} / ${day.ids.length} ${L3(["done", "पूरी", "પૂરી"])}</span>${doneN === day.ids.length ? `<b>💪 ${L3(["Workout complete!", "कसरत पूरी!", "કસરત પૂરી!"])}</b>` : ""}</div><i style="width:${Math.round((doneN / day.ids.length) * 100)}%"></i></div>
+    <div class="ex-grid">${day.ids.map((id, i) => `
+      <article class="ex-card ${done.includes(id) ? "done" : ""}">
+        ${figure(id, badgeText(p, id))}
+        <h4>${i + 1}. ${L3(EX[id].name)}</h4>
+        <span class="chip">${L3(EX[id].muscle)}</span> <span class="chip gold">${L3(dose(p, id))}</span>
+        <ol>${L3(EX[id].how).map(s => `<li>${s}</li>`).join("")}</ol>
+        <p class="avoid">⚠️ ${L3(EX[id].avoid)}</p>
+        <button type="button" data-done="${id}">${done.includes(id) ? "✅ " + L3(["Done today", "आज पूरी हुई", "આજે પૂરી"]) : L3(["Mark as done", "पूरी हुई", "પૂરી થઈ"])}</button>
+      </article>`).join("")}</div>
+    <p class="note">${L3(["Stop at once if you feel pain, dizziness or breathing trouble. Ask a gym trainer to check your form.", "दर्द, चक्कर या साँस की तकलीफ़ हो तो तुरंत रुकें। जिम ट्रेनर से अपना तरीका जँचवाएँ।", "દુખાવો, ચક્કર કે શ્વાસની તકલીફ થાય તો તરત અટકો. જિમ ટ્રેનર પાસે તમારી રીત તપાસાવો."])}</p>`;
+}
+
+$("workoutContent").addEventListener("click", event => {
+  const tab = event.target.closest("[data-day]");
+  const mark = event.target.closest("[data-done]");
+  if (tab) { workoutDay = safeNumber(tab.dataset.day); renderWorkout(); }
+  if (mark) {
+    const all = doneStore();
+    const list = new Set(all[today()] || []);
+    list.has(mark.dataset.done) ? list.delete(mark.dataset.done) : list.add(mark.dataset.done);
+    all[today()] = [...list];
+    saveStore(STORAGE.done, all);
+    renderWorkout();
+  }
+  if (event.target.closest(".pause")) document.body.classList.toggle("fig-paused");
+});
+
+function openWorkout() {
+  document.body.classList.remove("fig-paused");
+  showPage("workoutPage");
+  renderWorkout();
+}
+$("workoutBtn").addEventListener("click", openWorkout);
+$("closeWorkout").addEventListener("click", () => showPage("homePage"));
+$("fpWorkoutContent").addEventListener("click", e => { if (e.target.closest("#openMyWorkout")) openWorkout(); });
+renderWorkout();
+/* =========================================================
+   SLEEP TRACKER + MY PROGRESS (full smart pages)
+   ========================================================= */
+
+const T3 = (en, hi, gu) => L3([en, hi, gu]);
+const lastDays = n => Array.from({ length: n }, (_, i) => dayKey(n - 1 - i));
+
+function makePage(id) {
+  const sec = document.createElement("section");
+  sec.id = id;
+  sec.className = "pro-page";
+  sec.hidden = true;
+  document.body.insertBefore(sec, document.querySelector(".bottom-nav"));
+  return sec;
+}
+const pageHead = (kicker, title) => `
+  <div class="page-header">
+    <button type="button" data-back>${t("back")}</button>
+    <div><span class="section-subtitle">${kicker}</span><h2>${title}</h2></div>
+  </div>`;
+
+function barChart(days, goal, fmt) {
+  const top = goal || Math.max(1, ...days.map(d => d.v));
+  return `<div class="pg-bars">${days.map(d => `
+    <div class="pg-col">
+      <b>${d.v ? fmt(d.v) : ""}</b>
+      <div class="pg-track"><div class="pg-bar ${goal && d.v >= goal ? "ok" : ""}" style="height:${Math.min(100, (d.v / top) * 100)}%"></div></div>
+      <small>${shortDate(d.key)}</small>
+    </div>`).join("")}</div>`;
+}
+
+const sleepPageEl = makePage("sleepPage");
+const progressPageEl = makePage("progressPage");
+
+/* ---------------- SLEEP ---------------- */
+
+const sleepGoal = () => {
+  const a = safeNumber(savedProfile && savedProfile.age, 0);
+  return a && a < 14 ? 10 : a && a < 18 ? 9 : 8;
+};
+const SLEEP_Q = {
+  good: ["😄", "Good", "अच्छी", "સારી"],
+  ok: ["🙂", "Okay", "ठीक-ठाक", "ઠીક"],
+  poor: ["😴", "Poor", "खराब", "ખરાબ"]
+};
+const qText = k => { const q = SLEEP_Q[k] || SLEEP_Q.ok; return q[0] + " " + L3(q.slice(1)); };
+
+function hoursBetween(bed, wake) {
+  const [bh, bm] = String(bed).split(":").map(Number);
+  const [wh, wm] = String(wake).split(":").map(Number);
+  if ([bh, bm, wh, wm].some(n => !Number.isFinite(n))) return 0;
+  const diff = (wh * 60 + wm - (bh * 60 + bm) + 1440) % 1440;
+  return Math.round((diff / 60) * 4) / 4;
+}
+
+function addSleepEntry(hours, quality = "ok", bed = "", wake = "") {
+  hours = Math.round(safeNumber(hours) * 100) / 100;
+  if (hours <= 0 || hours + sumOn(sleepEntries, today(), "hours") > 24) {
+    showToast(L("Enter valid hours (max 24 per day).", "सही घंटे लिखें (एक दिन में अधिकतम 24)।"));
+    return false;
+  }
+  sleepEntries.push({ id: makeId(), date: today(), hours, quality, bed, wake });
+  saveStore(STORAGE.sleep, sleepEntries);
+  renderSleep();
+  renderSleepPage();
+  showToast(t("sleepSaved"));
+  return true;
+}
+
+function renderSleepPage() {
+  const goal = sleepGoal();
+  const keys = lastDays(7);
+  const days = keys.map(key => ({ key, v: sumOn(sleepEntries, key, "hours") }));
+  const logged = days.filter(d => d.v > 0);
+  const total = logged.reduce((s, d) => s + d.v, 0);
+  const avg = logged.length ? total / logged.length : 0;
+  const best = Math.max(0, ...days.map(d => d.v));
+  const debt = Math.max(0, goal * logged.length - total);
+  const todayH = days[6].v;
+  const pct = Math.min(100, Math.round((todayH / goal) * 100));
+  const tip = !logged.length
+    ? T3("Log your sleep to start tracking.", "नींद दर्ज करके ट्रैकिंग शुरू करें।", "ઊંઘ નોંધીને ટ્રેકિંગ શરૂ કરો.")
+    : avg < goal - 1
+    ? T3("You are sleeping less than you need. Try sleeping 30 minutes earlier tonight.", "आपकी नींद ज़रूरत से कम है। आज रात 30 मिनट जल्दी सोने की कोशिश करें।", "તમારી ઊંઘ જરૂર કરતાં ઓછી છે. આજે રાત્રે 30 મિનિટ વહેલા સૂવાનો પ્રયત્ન કરો.")
+    : avg > goal + 2
+    ? T3("You sleep a lot. Keep a fixed wake-up time to improve quality.", "आप काफ़ी ज़्यादा सोते हैं। गुणवत्ता सुधारने के लिए उठने का समय तय रखें।", "તમે ઘણી ઊંઘો છો. ગુણવત્તા સુધારવા ઊઠવાનો સમય નક્કી રાખો.")
+    : T3("Great sleep! Keep the same routine.", "बढ़िया नींद! यही दिनचर्या बनाए रखें।", "સરસ ઊંઘ! આ જ દિનચર્યા ચાલુ રાખો.");
+  const recent = sleepEntries.filter(x => keys.includes(x.date)).slice().reverse().slice(0, 10);
+  const stat = (label, value) => `<div class="pro-stat"><span>${label}</span><strong>${value}</strong></div>`;
+
+  sleepPageEl.innerHTML = `
+    ${pageHead(T3("SLEEP TRACKER", "स्लीप ट्रैकर", "ઊંઘ ટ્રેકર"), T3("Rest & Recover", "आराम और रिकवरी", "આરામ અને રિકવરી"))}
+    <p class="today-date">📅 ${longDate(new Date())}</p>
+    <div class="pro-hero">
+      <div class="pro-ring" style="--p:${pct};--ring:#9c8cff"><div><strong>${todayH.toFixed(1)}</strong><small>/ ${goal} h</small></div></div>
+      <div class="pro-hero-text"><span>😴 ${T3("Today's sleep", "आज की नींद", "આજની ઊંઘ")}</span><h3>${tip}</h3></div>
+    </div>
+    <div class="pro-stats">
+      ${stat(T3("7-day average", "7 दिन का औसत", "7 દિવસની સરેરાશ"), avg.toFixed(1) + " h")}
+      ${stat(T3("Best night", "सबसे अच्छी रात", "શ્રેષ્ઠ રાત"), best.toFixed(1) + " h")}
+      ${stat(T3("Sleep debt", "नींद की कमी", "ઊંઘની ખોટ"), debt.toFixed(1) + " h")}
+      ${stat(T3("Nights logged", "दर्ज रातें", "નોંધાયેલી રાત"), logged.length + " / 7")}
+    </div>
+    <div class="pro-panel">
+      <h3>${T3("Add sleep", "नींद जोड़ें", "ઊંઘ ઉમેરો")}</h3>
+      <div class="pro-chips">${[5, 6, 7, 8, 9].map(h => `<button type="button" data-sleep-quick="${h}">${h} h</button>`).join("")}</div>
+      <div class="pro-row">
+        <label>${T3("Bedtime", "सोने का समय", "સૂવાનો સમય")}<input id="sleepBed" type="time" value="23:00"></label>
+        <label>${T3("Wake-up", "उठने का समय", "ઉઠવાનો સમય")}<input id="sleepWake" type="time" value="06:30"></label>
+        <label>${T3("Quality", "गुणवत्ता", "ગુણવત્તા")}<select id="sleepQuality">${Object.keys(SLEEP_Q).map(k => `<option value="${k}" ${k === "ok" ? "selected" : ""}>${qText(k)}</option>`).join("")}</select></label>
+      </div>
+      <button type="button" class="pro-primary" data-sleep-save>${T3("Save sleep", "नींद सेव करें", "ઊંઘ સેવ કરો")}</button>
+    </div>
+    <div class="pro-panel">
+      <h3>${T3("Last 7 days", "पिछले 7 दिन", "છેલ્લા 7 દિવસ")} · ${T3("Goal", "लक्ष्य", "લક્ષ્ય")} ${goal} h</h3>
+      ${barChart(days, goal, v => v.toFixed(1))}
+    </div>
+    <div class="pro-panel">
+      <h3>${T3("Recent records", "हाल के रिकॉर्ड", "તાજેતરના રેકોર્ડ")}</h3>
+      ${recent.length ? recent.map(x => `
+        <div class="pro-item">
+          <span>${shortDate(x.date)} · <b>${safeNumber(x.hours)} h</b> ${x.bed ? `<small>${escapeHTML(x.bed)} → ${escapeHTML(x.wake)}</small>` : ""}</span>
+          <span>${qText(x.quality)} <button type="button" data-sleep-del="${escapeHTML(x.id)}">${t("delete")}</button></span>
+        </div>`).join("") : `<p>${t("noRecords")}</p>`}
+    </div>`;
+}
+
+sleepPageEl.addEventListener("click", e => {
+  if (e.target.closest("[data-back]")) return showPage("homePage");
+  const quality = $("sleepQuality") ? $("sleepQuality").value : "ok";
+  const quick = e.target.closest("[data-sleep-quick]");
+  if (quick) return void addSleepEntry(safeNumber(quick.dataset.sleepQuick), quality);
+  if (e.target.closest("[data-sleep-save]")) {
+    const bed = $("sleepBed").value, wake = $("sleepWake").value;
+    const hours = hoursBetween(bed, wake);
+    if (!hours) return showToast(T3("Choose bedtime and wake-up time.", "सोने और उठने का समय चुनें।", "સૂવાનો અને ઉઠવાનો સમય પસંદ કરો."));
+    return void addSleepEntry(hours, quality, bed, wake);
+  }
+  const del = e.target.closest("[data-sleep-del]");
+  if (del) {
+    sleepEntries = sleepEntries.filter(x => String(x.id) !== del.dataset.sleepDel);
+    saveStore(STORAGE.sleep, sleepEntries);
+    renderSleep();
+    renderSleepPage();
+  }
+});
+
+function openSleep() {
+  showPage("sleepPage");
+  renderSleepPage();
+}
+
+/* ---------------- MY PROGRESS ---------------- */
+
+let progressTab = "water";
+let weightLog = readList(STORAGE.weight);
+const doneAll = () => readStore(STORAGE.done, {});
+
+function dayStats(key, done) {
+  return {
+    water: sumOn(waterEntries, key, "amount"),
+    sleep: sumOn(sleepEntries, key, "hours"),
+    activity: sumOn(activityEntries, key, "minutes"),
+    workout: (done[key] || []).length,
+    food: foodEntries.filter(x => x.date === key).length
+  };
+}
+
+const METRICS = {
+  water: { icon: "💧", name: ["Water", "पानी", "પાણી"], goal: () => waterGoal, short: v => (v / 1000).toFixed(1) + "L" },
+  sleep: { icon: "😴", name: ["Sleep", "नींद", "ઊંઘ"], goal: () => sleepGoal(), short: v => v.toFixed(1) },
+  activity: { icon: "🏃", name: ["Activity", "गतिविधि", "પ્રવૃત્તિ"], goal: () => 30, short: v => Math.round(v) },
+  workout: { icon: "🏋️", name: ["Workout", "कसरत", "કસરત"], goal: () => 5, short: v => v }
+};
+
+function streakDays(done) {
+  let n = 0;
+  for (let i = 0; i < 365; i++) {
+    const s = dayStats(dayKey(i), done);
+    if (s.water || s.sleep || s.activity || s.workout || s.food) n++;
+    else if (i > 0) break;
+  }
+  return n;
+}
+
+function addWeight(kg) {
+  kg = Math.round(safeNumber(kg) * 10) / 10;
+  if (kg < 10 || kg > 300) {
+    showToast(L("Please enter weight in kg (10–300).", "वजन kg में लिखें (10–300)।"));
+    return;
+  }
+  weightLog = weightLog.filter(x => x.date !== today());
+  weightLog.push({ id: makeId(), date: today(), kg });
+  weightLog.sort((a, b) => a.date.localeCompare(b.date));
+  saveStore(STORAGE.weight, weightLog);
+  renderProgressPage();
+  showToast(T3("Weight saved!", "वजन सेव हो गया!", "વજન સેવ થયું!"));
+}
+
+function sparkline(list) {
+  const pts = list.slice(-10);
+  if (pts.length < 2) return `<p class="note">${T3("Add weight on two different days to see your trend.", "ट्रेंड देखने के लिए दो अलग दिनों का वजन जोड़ें।", "ટ્રેન્ડ જોવા બે અલગ દિવસનું વજન ઉમેરો.")}</p>`;
+  const lo = Math.min(...pts.map(x => safeNumber(x.kg))), hi = Math.max(...pts.map(x => safeNumber(x.kg)));
+  const span = hi - lo || 1;
+  const xy = pts.map((x, i) => [10 + (i / (pts.length - 1)) * 280, 70 - ((safeNumber(x.kg) - lo) / span) * 60]);
+  return `<svg class="wline" viewBox="0 0 300 80" aria-hidden="true">
+    <polyline points="${xy.map(p => p.join(",")).join(" ")}" fill="none" stroke="#ecd08a" stroke-width="2.5"/>
+    ${xy.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#ff5a1f"/>`).join("")}
+  </svg>
+  <p class="note">${shortDate(pts[0].date)}: ${safeNumber(pts[0].kg)} kg → ${shortDate(pts[pts.length - 1].date)}: ${safeNumber(pts[pts.length - 1].kg)} kg</p>`;
+}
+
+let progressRange = 7;
+
+function renderProgressPage() {
+  const done = doneAll();
+  const m = METRICS[progressTab];
+  const goal = m.goal();
+  const days = lastDays(progressRange).map(key => ({ key, v: dayStats(key, done)[progressTab] }));
+  const logged = days.filter(d => d.v > 0);
+  const avg = logged.length ? logged.reduce((s, d) => s + d.v, 0) / logged.length : 0;
+  const hit = days.filter(d => d.v >= goal).length;
+  const now = dayStats(today(), done);
+  const stat = (label, value) => `<div class="pro-stat"><span>${label}</span><strong>${value}</strong></div>`;
+  const tip = !logged.length
+    ? T3("No records yet. Start today!", "अभी कोई रिकॉर्ड नहीं। आज से शुरू करें!", "હજી કોઈ રેકોર્ડ નથી. આજથી શરૂ કરો!")
+    : hit >= logged.length * 0.7
+    ? T3("Very good! You are meeting your goal often.", "बहुत बढ़िया! आप अक्सर लक्ष्य पूरा कर रहे हैं।", "ખૂબ સરસ! તમે મોટા ભાગે લક્ષ્ય પૂરું કરો છો.")
+    : T3("Small steps every day will help you reach your goal.", "रोज़ थोड़ा-थोड़ा करें, लक्ष्य पूरा होगा।", "રોજ થોડું થોડું કરો, લક્ષ્ય પૂરું થશે.");
+  const todayActivity = activityEntries.filter(x => x.date === today());
+  const weights = weightLog.slice().reverse().slice(0, 5);
+
+  progressPageEl.innerHTML = `
+    ${pageHead(T3("YOUR ACTIVITY", "आपकी गतिविधि", "તમારી પ્રવૃત્તિ"), t("progress"))}
+    <p class="today-date">📅 ${longDate(new Date())}</p>
+    <div class="pro-stats">
+      ${stat("🔥 " + T3("Day streak", "लगातार दिन", "સળંગ દિવસ"), streakDays(done))}
+      ${stat("💧 " + L3(METRICS.water.name), now.water + " ml")}
+      ${stat("😴 " + L3(METRICS.sleep.name), now.sleep.toFixed(1) + " h")}
+      ${stat("🏃 " + L3(METRICS.activity.name), now.activity + L(" min", " मिनट"))}
+      ${stat("🏋️ " + T3("Exercises done", "पूरी कसरत", "પૂરી કસરત"), now.workout)}
+      ${stat("🥗 " + L("food records", "भोजन रिकॉर्ड"), now.food)}
+    </div>
+    <div class="pro-chips">${Object.keys(METRICS).map(k => `<button type="button" data-metric="${k}" class="${k === progressTab ? "active" : ""}">${METRICS[k].icon} ${L3(METRICS[k].name)}</button>`).join("")}</div>
+    <div class="pro-chips">${[7, 15].map(n => `<button type="button" data-range="${n}" class="${n === progressRange ? "active" : ""}">${n === 7 ? t("sevenDays") : t("fifteenDays")}</button>`).join("")}</div>
+    <div class="pro-panel">
+      <h3>${m.icon} ${L3(m.name)}</h3>
+      ${barChart(days, goal, m.short)}
+      <p class="note">${T3("Average", "औसत", "સરેરાશ")}: <b>${logged.length ? m.short(Math.round(avg * 10) / 10) : 0}</b> · ${t("goalCompleted")}: <b>${hit} / ${progressRange}</b></p>
+      <p class="pro-tip">${tip}</p>
+    </div>
+    <div class="pro-panel">
+      <h3>⚖️ ${T3("Weight tracker", "वजन ट्रैकर", "વજન ટ્રેકર")}</h3>
+      <div class="pro-row">
+        <label>${t("weight")}<input id="weightInput" type="number" min="10" max="300" step="0.1" inputmode="decimal"></label>
+      </div>
+      <button type="button" class="pro-primary" data-weight-save>${T3("Save weight", "वजन सेव करें", "વજન સેવ કરો")}</button>
+      ${sparkline(weightLog)}
+      ${weights.map(x => `<div class="pro-item"><span>${shortDate(x.date)} · <b>${safeNumber(x.kg)} kg</b></span>
+        <button type="button" data-weight-del="${escapeHTML(x.id)}">${t("delete")}</button></div>`).join("")}
+    </div>
+    <div class="pro-panel">
+      <h3>🏃 ${T3("Today's activity", "आज की गतिविधि", "આજની પ્રવૃત્તિ")}</h3>
+      ${todayActivity.length ? todayActivity.map(x => `<div class="pro-item"><span>${escapeHTML(x.type || L3(METRICS.activity.name))} · <b>${safeNumber(x.minutes)}${L(" min", " मिनट")}</b></span>
+        <button type="button" data-activity-del="${escapeHTML(x.id)}">${t("delete")}</button></div>`).join("") : `<p class="note">${t("noRecords")}</p>`}
+    </div>`;
+}
+
+progressPageEl.addEventListener("click", e => {
+  const hit = name => e.target.closest(`[data-${name}]`);
+  if (hit("back")) return showPage("homePage");
+  if (hit("metric")) progressTab = hit("metric").dataset.metric;
+  else if (hit("range")) progressRange = safeNumber(hit("range").dataset.range, 7);
+  else if (hit("weight-save")) return addWeight($("weightInput").value);
+  else if (hit("weight-del")) {
+    weightLog = weightLog.filter(x => String(x.id) !== hit("weight-del").dataset.weightDel);
+    saveStore(STORAGE.weight, weightLog);
+  } else if (hit("activity-del")) {
+    activityEntries = activityEntries.filter(x => String(x.id) !== hit("activity-del").dataset.activityDel);
+    saveStore(STORAGE.activity, activityEntries);
+    renderActivity();
+  } else return;
+  renderProgressPage();
+});
+
+function openProgress() {
+  showPage("progressPage");
+  renderProgressPage();
+}
+
+/* =========================================================
+   LOGIN / SIGN UP (saved on this phone only)
+   ========================================================= */
+
+let authMode = users().length ? "login" : "signup";
+
+function storageWorks() {
+  try {
+    localStorage.setItem("fitnessProTest", "1");
+    localStorage.removeItem("fitnessProTest");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* The password itself is never stored, only its scrambled form. */
+async function scramble(text, salt) {
+  const input = salt + "|" + text;
+  if (window.crypto && crypto.subtle) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+    return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  let h = 2166136261;
+  for (let r = 0; r < 500; r++) {
+    for (const ch of input) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  }
+  return "f" + h.toString(16);
+}
+
+function startSession(id) {
+  saveStore(SESSION_KEY, id);
+  location.reload();
+}
+
+function renderAuth() {
+  if (!storageWorks()) return; /* never lock people out if nothing can be saved */
+  renderAccountCard();
+  if (currentUser) return;
+
+  document.body.classList.add("locked");
+  let screen = $("authScreen");
+  if (!screen) {
+    screen = document.createElement("section");
+    screen.id = "authScreen";
+    document.body.appendChild(screen);
+    screen.addEventListener("submit", submitAuth);
+    screen.addEventListener("click", event => {
+      const link = event.target.closest("[data-auth]");
+      if (!link) return;
+      authMode = link.dataset.auth;
+      renderAuth();
+    });
+    screen.addEventListener("change", event => {
+      if (event.target.id !== "authLang") return;
+      currentLanguage = event.target.value;
+      saveStore(STORAGE.language, currentLanguage);
+      $("languageSelect").value = currentLanguage;
+      applyLanguage();
+    });
+  }
+
+  const field = (name, label, type, extra = "") =>
+    `<label>${label}<input name="${name}" type="${type}" maxlength="40" required ${extra}></label>`;
+  const title = {
+    login: T3("Login", "लॉगिन", "લોગિન"),
+    signup: T3("Sign Up", "साइन अप", "સાઇન અપ"),
+    reset: T3("New password", "नया पासवर्ड", "નવો પાસવર્ડ")
+  }[authMode];
+  const secret = T3("Secret word (needed if you forget the password)", "गुप्त शब्द (पासवर्ड भूलने पर काम आएगा)", "ગુપ્ત શબ્દ (પાસવર્ડ ભૂલી જાઓ ત્યારે કામ આવશે)");
+  const link = (mode, text) => `<button type="button" class="auth-link" data-auth="${mode}">${text}</button>`;
+
+  screen.innerHTML = `
+    <form class="auth-box" novalidate>
+      <select id="authLang" class="auth-lang" aria-label="Language">${$("languageSelect").innerHTML}</select>
+      <h2>⚡ FITNESS PRO</h2>
+      <h3>${title}</h3>
+      ${authMode === "signup" ? field("name", t("name"), "text", 'autocomplete="name"') : ""}
+      ${field("user", T3("Mobile number or username", "मोबाइल नंबर या यूज़रनेम", "મોબાઇલ નંબર કે યુઝરનેમ"), "text", 'autocomplete="username" autocapitalize="none"')}
+      ${authMode === "reset" ? field("secret", secret, "text") : ""}
+      ${field("password", authMode === "reset" ? T3("New password (6 or more)", "नया पासवर्ड (6 या अधिक)", "નવો પાસવર્ડ (6 કે વધુ)") : T3("Password (6 or more)", "पासवर्ड (6 या अधिक)", "પાસવર્ડ (6 કે વધુ)"), "password", `autocomplete="${authMode === "login" ? "current-password" : "new-password"}"`)}
+      ${authMode === "signup" ? field("secret", secret, "text") : ""}
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button type="submit" class="pro-primary">${title}</button>
+      ${authMode === "login"
+        ? link("signup", T3("New here? Sign Up", "नए हैं? साइन अप करें", "નવા છો? સાઇન અપ કરો")) + link("reset", T3("Forgot password?", "पासवर्ड भूल गए?", "પાસવર્ડ ભૂલી ગયા?"))
+        : link("login", T3("Already have an account? Login", "खाता है? लॉगिन करें", "ખાતું છે? લોગિન કરો"))}
+    </form>`;
+  $("authLang").value = currentLanguage;
+}
+
+async function submitAuth(event) {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  const get = key => String(data.get(key) || "").trim();
+  const fail = (en, hi, gu) => { $("authError").textContent = T3(en, hi, gu); };
+  const user = get("user").toLowerCase();
+  const password = String(data.get("password") || "");
+  const secret = get("secret").toLowerCase();
+  const list = users();
+  const found = list.find(u => u.user === user);
+
+  if (!user || !password || (authMode !== "login" && !secret) || (authMode === "signup" && !get("name"))) {
+    return fail("Please fill in every box.", "सभी जानकारी भरें।", "બધી માહિતી ભરો.");
+  }
+  if (authMode !== "login" && password.length < 6) {
+    return fail("Password needs 6 or more characters.", "पासवर्ड कम से कम 6 अक्षर का हो।", "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો રાખો.");
+  }
+
+  if (authMode === "signup") {
+    if (found) return fail("This account already exists. Please login.", "यह खाता पहले से है। लॉगिन करें।", "આ ખાતું પહેલેથી છે. લોગિન કરો.");
+    const id = makeId(), salt = makeId();
+    list.push({ id, salt, user, name: get("name"), first: !list.some(u => u.first),
+      hash: await scramble(password, salt), secretHash: await scramble(secret, salt) });
+    saveStore(USERS_KEY, list);
+    return startSession(id);
+  }
+
+  if (authMode === "login") {
+    if (!found || (await scramble(password, found.salt)) !== found.hash) {
+      return fail("Wrong username or password.", "यूज़रनेम या पासवर्ड गलत है।", "યુઝરનેમ કે પાસવર્ડ ખોટો છે.");
+    }
+    return startSession(found.id);
+  }
+
+  if (!found || (await scramble(secret, found.salt)) !== found.secretHash) {
+    return fail("Username or secret word is wrong.", "यूज़रनेम या गुप्त शब्द गलत है।", "યુઝરનેમ કે ગુપ્ત શબ્દ ખોટો છે.");
+  }
+  found.hash = await scramble(password, found.salt);
+  saveStore(USERS_KEY, list);
+  return startSession(found.id);
+}
+
+function renderAccountCard() {
+  if (!currentUser) return;
+  let box = $("accountCard");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "accountCard";
+    box.className = "profile-card";
+    $("profileSection").appendChild(box);
+    box.addEventListener("click", event => {
+      if (event.target.closest("#logoutBtn")) startSession(null);
+    });
+  }
+  box.innerHTML = `
+    <h3>👤 ${escapeHTML(currentUser.name)}</h3>
+    <p>${escapeHTML(currentUser.user)}</p>
+    <button type="button" id="logoutBtn">${T3("Logout", "लॉगआउट", "લોગઆઉટ")}</button>`;
+  if (!$("fpName").value) $("fpName").value = currentUser.name;
+}
+
+/* =========================================================
+   START
+   ========================================================= */
+
+$("languageSelect").value = currentLanguage;
+$("languageSelect").addEventListener("change", event => {
+  currentLanguage = event.target.value;
+  saveStore(STORAGE.language, currentLanguage);
+  applyLanguage();
+});
+if (savedProfile) fillProfileForm(savedProfile);
+applyLanguage();
+
+document.getElementById("bootMsg").style.display="none";
+</script>
+</body>
+</html>
